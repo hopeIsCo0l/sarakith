@@ -100,7 +100,7 @@ export default async function AboutPage() {
           <h1 className="text-3xl sm:text-6xl font-black font-mono tracking-widest text-kith-bone uppercase leading-tight">
             ABOUT {companyName}
           </h1>
-          <p className="text-sm font-mono text-kith-muted max-w-3xl leading-relaxed border-l-2 border-sara-red/50 pl-4 uppercase">
+          <p className="text-sm font-mono text-kith-muted max-w-3xl leading-relaxed border-l-2 border-sara-red/50 pl-4">
             {aboutOverview}
           </p>
         </div>
@@ -119,7 +119,7 @@ export default async function AboutPage() {
             <h2 className="text-2xl sm:text-4xl font-extrabold font-mono text-kith-bone uppercase tracking-tight leading-snug">
               POWERING ETHIOPIA WITH RELIABLE TIER-1 SOLAR ENERGY
             </h2>
-            <p className="text-xs sm:text-sm font-mono text-kith-muted leading-relaxed border-l-2 border-sara-red/40 pl-4 uppercase">
+            <p className="text-xs sm:text-sm font-mono text-kith-muted leading-relaxed border-l-2 border-sara-red/40 pl-4">
               {aboutMission}
             </p>
             <div className="pt-4 flex flex-wrap gap-4">

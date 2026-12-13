@@ -4,7 +4,7 @@
 
 @layer base {
   * {
-    font-family: var(--font-mostin), 'Mostin', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   }
   
   body, p, span, div, a, li, button, input, select, textarea {
@@ -13,6 +13,7 @@
 
   h1, h2, h3, h4, h5, h6, .title {
     font-weight: 700;
+    font-family: 'Syne', sans-serif !important;
   }
 
   :root, html.dark {
