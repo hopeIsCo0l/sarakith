@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import localFont from 'next/font/local';
 import '@/styles/globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
@@ -18,28 +17,6 @@ import {
 import { SITE_URL, JsonLd, localBusinessJsonLd } from '@/lib/server/seo';
 import { getServerSiteSettings } from '@/lib/server/data';
 import { SiteSetting } from '@/lib/types';
-
-const fontMostin = localFont({
-  src: [
-    {
-      path: '../../public/MostinRegular-516lZ.otf',
-      weight: '400',
-      style: 'normal',
-    },
-    {
-      path: '../../public/MostinBold-JRAOo.otf',
-      weight: '700',
-      style: 'normal',
-    },
-    {
-      path: '../../public/MostinBlack-qZJBd.otf',
-      weight: '900',
-      style: 'normal',
-    },
-  ],
-  variable: '--font-mostin',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
@@ -83,8 +60,18 @@ export default async function RootLayout({
   const siteSettings = await getServerSiteSettings();
 
   return (
-    <html lang="en" suppressHydrationWarning className={fontMostin.variable}>
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@600;700;800&display=swap"
+          rel="stylesheet"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -108,7 +95,7 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className={fontMostin.className}>
+      <body>
         <JsonLd data={localBusinessJsonLd()} />
         <ThemeProvider>
           <SiteSettingsProvider

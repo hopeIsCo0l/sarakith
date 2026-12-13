@@ -29,7 +29,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
             {service.title}
           </h3>
           {service.subtitle && (
-            <p className="text-[11px] font-mono font-medium text-sara-red dark:text-red-300 max-w-2xl leading-relaxed uppercase tracking-widest">
+            <p className="text-[11px] font-mono font-medium text-sara-red dark:text-red-300 max-w-2xl leading-relaxed tracking-widest">
               {service.subtitle}
             </p>
           )}
