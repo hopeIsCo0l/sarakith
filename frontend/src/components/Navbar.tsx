@@ -78,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchToggle }) => {
       <div className="w-full px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between relative">
 
         {/* Mobile Left: Hamburger Button */}
-        <div className="flex min-[1440px]:hidden items-center">
+        <div className="flex md:hidden items-center">
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="p-3 min-w-[48px] min-h-[48px] flex items-center justify-center text-slate-800 dark:text-red-400 hover:text-sara-red transition-colors"
@@ -89,14 +89,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchToggle }) => {
         </div>
 
         {/* Desktop Left Navigation Links */}
-        <nav className="hidden min-[1440px]:flex items-center gap-0 flex-1 justify-start">
+        <nav className="hidden md:flex items-center gap-1 flex-1 justify-start">
           {leftNavLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-0.5 py-2 text-[11px] font-mono font-bold tracking-normal uppercase whitespace-nowrap transition-all rounded-sm border flex items-center gap-1 ${isActive
+                className={`px-2 lg:px-2.5 py-2 text-xs font-mono font-bold tracking-wider uppercase transition-all rounded-sm border flex items-center gap-1.5 ${isActive
                   ? 'text-sara-red dark:text-red-400 bg-sara-red/10 border-sara-red/40 shadow-sm'
                   : link.highlight
                     ? 'text-amber-600 dark:text-amber-400 hover:text-amber-500 hover:bg-amber-500/10 border-transparent hover:border-amber-500/30'
@@ -198,7 +198,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchToggle }) => {
 
       {/* Mobile Drawer Menu */}
       {isMobileMenuOpen && (
-        <div className="min-[1440px]:hidden border-t border-sara-red/30 bg-white/95 dark:bg-black/95 backdrop-blur-xl p-6 flex flex-col gap-3 shadow-2xl absolute w-full left-0 animate-in slide-in-from-top-2 duration-200">
+        <div className="md:hidden border-t border-sara-red/30 bg-white/95 dark:bg-black/95 backdrop-blur-xl p-6 flex flex-col gap-3 shadow-2xl absolute w-full left-0 animate-in slide-in-from-top-2 duration-200">
           <div className="flex items-center justify-between pb-2 border-b border-sara-red/20">
             <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500 dark:text-kith-muted">
               THEME SELECTION
