@@ -39,9 +39,9 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['DM Sans', 'sans-serif'],
-        mono: ['DM Sans', 'sans-serif'],
-        display: ['Syne', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
+        mono: ['Inter', 'sans-serif'],
+        display: ['Outfit', 'sans-serif'],
       },
       letterSpacing: {
         kith: '0.15em',
