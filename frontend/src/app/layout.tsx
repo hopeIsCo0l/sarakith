@@ -2,17 +2,14 @@ import type { Metadata } from 'next';
 import '@/styles/globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { AIChat } from '@/components/AIChat';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { SiteSettingsProvider } from '@/context/SiteSettingsContext';
 import {
-  COMPANY_NAME,
   SITE_NAME,
   HOME_SEO_TITLE,
   HOME_SEO_DESCRIPTION,
-  BRAND_TAGLINE,
   SEARCH_KEYWORDS,
-  PHYSICAL_ADDRESS,
-  PRIMARY_PHONE,
 } from '@/lib/constants';
 import { SITE_URL, JsonLd, localBusinessJsonLd } from '@/lib/server/seo';
 import { getServerSiteSettings } from '@/lib/server/data';
@@ -69,7 +66,7 @@ export default async function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
           rel="stylesheet"
         />
         <script
@@ -105,6 +102,7 @@ export default async function RootLayout({
               <Navbar />
               <main className="flex-grow pt-20 sm:pt-24 print:pt-0 print:m-0">{children}</main>
               <Footer />
+              <AIChat />
             </div>
           </SiteSettingsProvider>
         </ThemeProvider>
