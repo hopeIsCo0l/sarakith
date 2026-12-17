@@ -33,7 +33,7 @@ export const Footer: React.FC = () => {
         console.error('Failed to fetch services for footer', e);
       }
     }
-    
+
     fetchServices();
 
     // 1. Instant re-fetch on window focus
@@ -240,7 +240,7 @@ export const Footer: React.FC = () => {
             <Link href="/privacy-policy" className="py-2 underline underline-offset-4 hover:text-sara-red dark:hover:text-red-300">Privacy Policy</Link>
           </nav>
           <div className="flex items-center gap-1">
-            Developed by <a href="https://www.linkedin.com/in/abdellah-fita" target="_blank" rel="noopener noreferrer" className="text-sara-red dark:text-red-400 font-bold hover:underline">HopeLabs</a>
+            Developed by <a href="https://www.abdellah.sarasolars.com" target="_blank" rel="noopener noreferrer" className="text-sara-red dark:text-red-400 font-bold hover:underline">HopeLabs</a>
           </div>
         </div>
       </div>
