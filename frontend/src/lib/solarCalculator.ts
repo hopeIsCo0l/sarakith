@@ -176,6 +176,26 @@ export const INVERTER_SURGE_SAFETY_FACTOR = 1.25;
 export const BATTERY_DEPTH_OF_DISCHARGE = 0.85; // LiFePO4 85% recommended DOD
 export const SYSTEM_LOSS_FACTOR = 1.20; // 20% wiring and thermal losses
 
+// Daily hours assumed for an appliance that has no preset
+export const DEFAULT_CUSTOM_HOURS = 4;
+
+export interface ApplianceLoad {
+  wattage: number;
+  quantity: number;
+  hours: number;
+}
+
+/** Adds up connected watts and daily energy for a list of appliances. */
+export function sumApplianceLoads(loads: ApplianceLoad[]) {
+  return loads.reduce(
+    (sum, { wattage, quantity, hours }) => ({
+      peakWatts: sum.peakWatts + wattage * quantity,
+      dailyWattHours: sum.dailyWattHours + wattage * quantity * hours,
+    }),
+    { peakWatts: 0, dailyWattHours: 0 }
+  );
+}
+
 /**
  * Calculates complete solar sizing based on peak load (kW), daily energy (kWh), and autonomy hours.
  */

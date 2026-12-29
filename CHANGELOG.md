@@ -8,7 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+- **AI Assistant sizing** — the assistant now counts every appliance and quantity in a typed list (its own example is 890 W, previously sized as 150 W), shows the breakdown, and uses the same sizing engine as the calculator page.
+- **Desktop menu overlap** — menu links no longer run underneath the centred logo; screens narrower than 1280px use the menu button.
+
 ### Changed
+- **Calculator back in the menu** — it sits next to the catalog, with the AI Assistant on the right.
 - **Tap-to-call phone numbers** — the number in the navbar, footer, About page, Services page and calculator notes now starts a phone call; buttons labelled WhatsApp still open WhatsApp.
 - Default contact settings now read from `frontend/src/lib/constants.ts`, so the footer and About page can no longer drift from the rest of the site.
 - **Opening hours** are now Mon - Sat, 8:30 AM - 6:00 PM everywhere.

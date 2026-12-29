@@ -42,6 +42,8 @@ import {
   ApplianceItem,
   CustomAppliance,
   calculateSolarSizing,
+  sumApplianceLoads,
+  DEFAULT_CUSTOM_HOURS,
   buildWhatsAppSizingMessage,
 } from '@/lib/solarCalculator';
 import {
@@ -99,7 +101,7 @@ export const SolarCalculator: React.FC<SolarCalculatorProps> = ({
   const [customAppliances, setCustomAppliances] = useState<CustomAppliance[]>([]);
   const [customName, setCustomName] = useState('');
   const [customWatts, setCustomWatts] = useState(250);
-  const [customHrs, setCustomHrs] = useState(4);
+  const [customHrs, setCustomHrs] = useState(DEFAULT_CUSTOM_HOURS);
   const [customQty, setCustomQty] = useState(1);
   const [showAddCustom, setShowAddCustom] = useState(false);
 
@@ -162,7 +164,7 @@ export const SolarCalculator: React.FC<SolarCalculatorProps> = ({
     setCustomAppliances((prev) => [...prev, newItem]);
     setCustomName('');
     setCustomWatts(250);
-    setCustomHrs(4);
+    setCustomHrs(DEFAULT_CUSTOM_HOURS);
     setCustomQty(1);
     setShowAddCustom(false);
   };
@@ -197,25 +199,16 @@ export const SolarCalculator: React.FC<SolarCalculatorProps> = ({
       const dailyWattHours = directDailyKWh * 1000;
       return calculateSolarSizing(peakWatts, dailyWattHours, autonomyHours);
     } else {
-      let totalPeak = 0;
-      let totalDaily = 0;
+      const { peakWatts, dailyWattHours } = sumApplianceLoads([
+        ...PRESET_APPLIANCES.map((app) => ({
+          wattage: appWattages[app.id] ?? app.wattage,
+          quantity: quantities[app.id] || 0,
+          hours: hours[app.id] || app.defaultHours,
+        })),
+        ...customAppliances,
+      ]);
 
-      PRESET_APPLIANCES.forEach((app) => {
-        const q = quantities[app.id] || 0;
-        const h = hours[app.id] || app.defaultHours;
-        const w = appWattages[app.id] ?? app.wattage;
-        if (q > 0) {
-          totalPeak += w * q;
-          totalDaily += w * q * h;
-        }
-      });
-
-      customAppliances.forEach((app) => {
-        totalPeak += app.wattage * app.quantity;
-        totalDaily += app.wattage * app.quantity * app.hours;
-      });
-
-      return calculateSolarSizing(totalPeak, totalDaily, autonomyHours);
+      return calculateSolarSizing(peakWatts, dailyWattHours, autonomyHours);
     }
   }, [mode, quantities, hours, appWattages, customAppliances, directPeakKW, directDailyKWh, autonomyHours]);
 
