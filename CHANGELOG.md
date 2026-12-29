@@ -14,6 +14,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 - **Calculator back in the menu** — it sits next to the catalog, with the AI Assistant on the right.
+- **Tap-to-call phone numbers** — the number in the navbar, footer, About page, Services page and calculator notes now starts a phone call; buttons labelled WhatsApp still open WhatsApp.
+- Default contact settings now read from `frontend/src/lib/constants.ts`, so the footer and About page can no longer drift from the rest of the site.
+- **Opening hours** are now Mon - Sat, 8:30 AM - 6:00 PM everywhere.
+
+### Database
+- `supabase/migrations/20261229000000_contact_details.sql` stores the confirmed address, opening hours, phone, email and WhatsApp link, and clears the placeholder social links.
 
 ---
 
@@ -29,10 +35,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Changed
 - Catalog, product, services, about and calculator pages converted to server components with focused client islands (hero carousel, filters, gallery, quick view).
 - Server-only data layer in `frontend/src/lib/server/data.ts` with tagged caching; site settings are now rendered on the server and handed to the client provider.
-- `NEXT_PUBLIC_SITE_URL` drives canonical URLs, Open Graph tags and the sitemap.
-- **Contact details consolidated** — the company now publishes a single phone number, `+251 91 080 9090`, on every page, in the WhatsApp payload, in the printed calculator report and in the structured data.
+- `NEXT_PUBLIC_SITE_URL` drives canonical URLs, Open Graph tags and the sitemap, and falls back to `https://sarasolars.com` when it is not set.
+- **Contact details consolidated** — the company now publishes a single phone number, `+251 91 080 9090`, and a single email address, `info@sarasolars.com`, on every page, in the WhatsApp payload, in the printed calculator report and in the structured data.
+- **Canonical domain set to `sarasolars.com`** for canonical tags, Open Graph URLs, `robots.txt` and the sitemap.
 - **Legacy clothing-brand copy removed** from the Telegram bot, the backend fallbacks and the product cards; catalog search now covers specification fields and product cards show the manufacturer.
 - **Unused assets removed** — 3.2 MB of orphaned images, five unused font weights, the font archive and a LibreOffice lock file.
+- **Unverified social profiles cleared** — the seeded Telegram, Instagram, TikTok and LinkedIn links pointed at unowned accounts and are no longer rendered; the admin panel can publish the real URLs.
+
+### Removed
+- **Telegram admin bot** (`backend/bot/`, aiogram 3) and every reference to it — the catalog is administered through the Supabase-backed `/admin` panel, and the backend is now a small status service exposing `/` and `/api/health`.
+- The `NEXT_PUBLIC_TELEGRAM_BOT_USERNAME` variable and the `t.me/sebrtradebot` inquiry link.
 
 ---
 

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Search, Phone, Menu, X, ArrowRight, Zap, Bot } from 'lucide-react';
-import { PRIMARY_PHONE, WHATSAPP_LINK } from '@/lib/constants';
+import { PRIMARY_PHONE, telHref } from '@/lib/constants';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { useTheme } from '@/context/ThemeContext';
 import { useSiteSettings } from '@/context/SiteSettingsContext';
@@ -195,9 +195,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchToggle }) => {
 
           {/* Contact Hotline Button */}
           <a
-            href={WHATSAPP_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={telHref(PRIMARY_PHONE)}
             className="hidden sm:flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold tracking-widest uppercase text-white bg-sara-red hover:bg-sara-redLight border border-sara-red/60 shadow-[0_0_15px_rgba(111,15,16,0.25)] hover:shadow-[0_0_20px_rgba(111,15,16,0.45)] transition-all duration-200 group rounded-sm"
           >
             <Phone className="w-3.5 h-3.5 text-white" />
@@ -246,9 +244,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchToggle }) => {
 
           <div className="pt-4 border-t border-sara-red/20 flex flex-col gap-2">
             <a
-              href={WHATSAPP_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={telHref(PRIMARY_PHONE)}
               className="w-full py-3 bg-sara-red text-white text-xs font-mono font-bold uppercase tracking-widest flex items-center justify-center gap-2 rounded-sm shadow-md"
             >
               <Phone className="w-4 h-4" />

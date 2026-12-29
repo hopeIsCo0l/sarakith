@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import '@/styles/globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
@@ -106,6 +107,7 @@ export default async function RootLayout({
             </div>
           </SiteSettingsProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );

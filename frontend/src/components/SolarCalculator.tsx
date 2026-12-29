@@ -49,10 +49,10 @@ import {
 import {
   WHATSAPP_NUMBER,
   PRIMARY_PHONE,
+  telHref,
   OFFICIAL_EMAIL,
   PHYSICAL_ADDRESS,
   COMPANY_NAME,
-  TELEGRAM_LINK,
 } from '@/lib/constants';
 import { getDynamicSolarPackages } from '@/lib/supabase';
 import { Product } from '@/lib/types';
@@ -356,7 +356,7 @@ Inquiries: ${PRIMARY_PHONE} (WhatsApp)`;
                   Engineering & Renewable Energy Solutions Division
                 </p>
                 <p className="text-[9px] text-slate-600 mt-0.5">
-                  {PHYSICAL_ADDRESS} • Addis Ababa, Ethiopia
+                  {PHYSICAL_ADDRESS}, Ethiopia
                 </p>
                 <p className="text-[9px] text-slate-600">
                   Tel: {PRIMARY_PHONE} • Email: {OFFICIAL_EMAIL}
@@ -1504,7 +1504,7 @@ Inquiries: ${PRIMARY_PHONE} (WhatsApp)`;
             <strong className="text-kith-bone">Inverter Surge Capacity:</strong> Continuous loads are multiplied by a 1.25× engineering safety margin to absorb motor starting inrush currents (water pumps, fridge compressors).
           </div>
           <div>
-            <strong className="text-kith-bone">Custom Engineering:</strong> Need three-phase 380V power or industrial grid-tied solar? Contact Sara Power Solution engineering directly at <b className="text-kith-bone">{PRIMARY_PHONE}</b>.
+            <strong className="text-kith-bone">Custom Engineering:</strong> Need three-phase 380V power or industrial grid-tied solar? Contact Sara Power Solution engineering directly at <a href={telHref(PRIMARY_PHONE)} className="font-bold text-kith-bone hover:text-sara-red dark:hover:text-red-400 transition-colors">{PRIMARY_PHONE}</a>.
           </div>
         </div>
       </div>
