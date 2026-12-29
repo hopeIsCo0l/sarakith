@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getServerServices } from '@/lib/server/data';
 import { ServiceCard } from '@/components/ServiceCard';
-import { PRIMARY_PHONE, WHATSAPP_LINK } from '@/lib/constants';
+import { PRIMARY_PHONE, telHref } from '@/lib/constants';
 import { Layers, Sun, Phone, CheckCircle, Terminal, Zap } from 'lucide-react';
 import { buildPageMetadata, JsonLd, breadcrumbJsonLd } from '@/lib/server/seo';
 
@@ -127,13 +127,11 @@ export default async function ServicesPage() {
             </div>
 
             <a
-              href={`${WHATSAPP_LINK}?text=${encodeURIComponent('Hello Sara Power Solution plc, I would like to request an engineering consultation for solar power systems.')}`}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={telHref(PRIMARY_PHONE)}
               className="w-full sm:w-auto px-8 py-3.5 bg-sara-red text-white hover:bg-sara-redLight border border-sara-red/60 text-xs font-mono font-bold tracking-widest uppercase flex items-center justify-center gap-3 transition-all shadow-[0_0_15px_rgba(111,15,16,0.35)] rounded-sm"
             >
               <Phone className="w-4 h-4" />
-              Ask on WhatsApp ({PRIMARY_PHONE})
+              Call {PRIMARY_PHONE}
             </a>
           </div>
         </section>
