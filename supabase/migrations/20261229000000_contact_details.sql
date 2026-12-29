@@ -1,29 +1,22 @@
--- Contact details: replace stored placeholders with the published values.
--- Each statement only touches a row that still holds a known placeholder, so
--- values already corrected in the admin panel are kept. Safe to run twice.
+-- Contact details: store the values the owner confirmed on 2026-12-29.
+-- These rows override the defaults in the code, and the live rows held a
+-- different address, different opening hours and a WhatsApp link with spaces.
+-- Whatever is stored for these five settings is replaced. Safe to run twice.
 
-UPDATE public.site_settings
-SET url = 'info@sarasolars.com', updated_at = now()
-WHERE key = 'contact_email'
-  AND url IN ('info@sarapowersolution.com', 'mube@gmail.com', 'mube123@gmail.com');
+UPDATE public.site_settings AS s
+SET url = v.url, updated_at = now()
+FROM (VALUES
+    ('contact_address', 'Addis Ababa, Bole Road, Dhabi Building, 4th Floor, Office 422'),
+    ('contact_business_hours', 'Mon - Sat: 8:30 AM - 6:00 PM'),
+    ('contact_phone_primary', '+251 91 080 9090'),
+    ('contact_email', 'info@sarasolars.com'),
+    ('contact_whatsapp', 'https://wa.me/251910809090')
+) AS v(key, url)
+WHERE s.key = v.key
+  AND s.url IS DISTINCT FROM v.url;
 
-UPDATE public.site_settings
-SET url = 'https://wa.me/251910809090', updated_at = now()
-WHERE key = 'contact_whatsapp'
-  AND url = 'https://wa.me/251911234567';
-
-UPDATE public.site_settings
-SET url = 'Addis Ababa, Bole Road, Dhabi Building, 4th Floor, Office 422', updated_at = now()
-WHERE key = 'contact_address'
-  AND url = 'Sara Building, Lideta Sub-City, Addis Ababa, Ethiopia';
-
-UPDATE public.site_settings
-SET url = 'Mon - Sat: 8:30 AM - 6:00 PM', updated_at = now()
-WHERE key = 'contact_business_hours'
-  AND url = 'Mon - Sat: 8:00 AM - 6:00 PM (Local Time)';
-
--- The seeded social profiles are unverified placeholder accounts. An empty
--- value hides the link; real URLs can be published from the admin panel.
+-- The originally seeded social profiles are unverified placeholder accounts.
+-- An empty value hides the link. Links set in the admin panel are kept.
 UPDATE public.site_settings
 SET url = '', updated_at = now()
 WHERE key IN ('social_telegram', 'social_instagram', 'social_tiktok', 'social_linkedin')

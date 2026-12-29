@@ -14,7 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Opening hours** are now Mon - Sat, 8:30 AM - 6:00 PM everywhere.
 
 ### Database
-- `supabase/migrations/20261229000000_contact_details.sql` replaces stored placeholder contact details and clears the placeholder social links.
+- `supabase/migrations/20261229000000_contact_details.sql` stores the confirmed address, opening hours, phone, email and WhatsApp link, and clears the placeholder social links.
 
 ---
 
