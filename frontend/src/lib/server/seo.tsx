@@ -118,7 +118,6 @@ export function localBusinessJsonLd(): Record<string, unknown> {
 
 export function productJsonLd(product: Product): Record<string, unknown> {
   const image = (product.images?.find((image) => image.is_primary) || product.images?.[0])?.url;
-  const price = Number(product.price);
   const url = absoluteUrl(`/catalog/${product.slug}`);
 
   return {
@@ -134,19 +133,8 @@ export function productJsonLd(product: Product): Record<string, unknown> {
       name: product.details?.brand || COMPANY_NAME,
     },
     category: product.category?.name || 'Solar equipment',
-    offers: Number.isFinite(price) && price > 0 ? {
-      '@type': 'Offer',
-      availability:
-        product.stock_status === 'sold_out'
-          ? 'https://schema.org/OutOfStock'
-          : product.stock_status === 'preorder'
-            ? 'https://schema.org/PreOrder'
-            : 'https://schema.org/InStock',
-      priceCurrency: product.currency || 'ETB',
-      price,
-      url,
-      seller: { '@id': absoluteUrl('/#business') },
-    } : undefined,
+    // No `offers`: products are sold by quote, so the page shows no price and
+    // the markup must not publish one either.
   };
 }
 

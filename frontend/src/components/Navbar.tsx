@@ -259,7 +259,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchToggle }) => {
               className="w-full py-3 bg-sara-red text-white text-xs font-mono font-bold uppercase tracking-widest flex items-center justify-center gap-2 rounded-sm shadow-md"
             >
               <Phone className="w-4 h-4" />
-              <span>CALL // {PRIMARY_PHONE}</span>
+              <span>Call {PRIMARY_PHONE}</span>
             </a>
           </div>
         </div>

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, Phone, CheckCircle, Zap, Terminal } from 'lucide-react';
 import { Service } from '@/lib/types';
-import { PRIMARY_PHONE, WHATSAPP_LINK } from '@/lib/constants';
+import { serviceEnquiryLink } from '@/lib/whatsapp';
 
 interface ServiceCardProps {
   service: Service;
@@ -23,7 +23,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
         <div className="space-y-2">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-sara-red/10 border border-sara-red/30 text-sara-red dark:text-red-400 text-[9px] font-mono font-bold tracking-superwide uppercase">
             <Terminal className="w-3 h-3" />
-            SYS_PROCEDURE_0{index + 1}
+            Service {index + 1}
           </span>
           <h3 className="text-2xl sm:text-3xl font-black font-mono tracking-widest text-kith-bone uppercase">
             {service.title}
@@ -39,7 +39,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
           <div className="flex sm:flex-col items-baseline sm:items-end justify-between sm:justify-start gap-1">
             <span className="text-[10px] font-mono font-bold text-sara-red dark:text-red-400 uppercase tracking-superwide flex items-center gap-1.5 bg-sara-red/10 border border-sara-red/30 px-3 py-1">
               <Phone className="w-3.5 h-3.5" />
-              INITIATE_CONSULT
+              Quote on request
             </span>
           </div>
         )}
@@ -57,7 +57,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
           className="w-full flex items-center justify-between text-[10px] font-mono font-bold tracking-superwide text-sara-red dark:text-red-400 uppercase hover:text-sara-redLight transition-colors"
         >
           <span className="flex items-center gap-2">
-            TECHNICAL_DELIVERABLES_LOG [{service.specifications.length}]
+            What is included ({service.specifications.length})
           </span>
           <ChevronDown
             className={`w-4 h-4 transition-transform duration-300 ${
@@ -81,16 +81,16 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
       {/* Footer Inquiry CTA */}
       <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
         <span className="text-[9px] font-mono font-bold text-kith-muted uppercase tracking-superwide">
-          // AWAITING_ENGINEER_INPUT //
+          Tell us about your site and we will advise you
         </span>
         <a
-          href={`${WHATSAPP_LINK}?text=${encodeURIComponent(`[SECURE_COMMS] Requesting technical consultation for SYS_PROCEDURE: ${service.title}`)}`}
+          href={serviceEnquiryLink(service)}
           target="_blank"
           rel="noopener noreferrer"
           className="w-full sm:w-auto px-8 py-3 bg-sara-red text-white hover:bg-sara-redLight border border-sara-red/60 text-[10px] tracking-superwide font-mono uppercase font-bold flex items-center justify-center gap-2 transition-all shadow-[0_0_15px_rgba(111,15,16,0.25)] hover:shadow-[0_0_20px_rgba(111,15,16,0.45)]"
         >
           <Zap className="w-3.5 h-3.5" />
-          ESTABLISH_COMMS_LINK
+          Ask on WhatsApp
         </a>
       </div>
     </div>

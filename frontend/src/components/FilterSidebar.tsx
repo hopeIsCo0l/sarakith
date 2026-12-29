@@ -62,7 +62,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
             type="text"
             value={filters.searchQuery}
             onChange={(e) => onFilterChange({ searchQuery: e.target.value })}
-            placeholder="Search by name, material..."
+            placeholder="Search by name, brand, SKU..."
             className="w-full bg-kith-subBg border border-kith-border px-3 py-2 text-xs font-mono text-kith-bone placeholder-kith-darkMuted focus:outline-none focus:border-kith-bone transition-colors"
           />
           <Search className="absolute right-3 top-2.5 w-3.5 h-3.5 text-kith-darkMuted" />
@@ -149,10 +149,8 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
           onChange={(e) => onFilterChange({ sortBy: e.target.value as any })}
           className="w-full bg-kith-subBg border border-kith-border px-3 py-2 text-xs font-mono text-kith-bone focus:outline-none focus:border-kith-bone transition-colors uppercase"
         >
-          <option value="featured">FEATURED DROPS</option>
-          <option value="newest">NEWEST ARRIVALS</option>
-          <option value="price-asc">PRICE: LOW TO HIGH</option>
-          <option value="price-desc">PRICE: HIGH TO LOW</option>
+          <option value="featured">Featured first</option>
+          <option value="newest">Newest first</option>
         </select>
       </div>
 
@@ -171,23 +169,6 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
           <option value="low_stock">LOW STOCK ONLY</option>
           <option value="preorder">PRE-ORDER ONLY</option>
         </select>
-      </div>
-
-      {/* Price Slider */}
-      <div className="space-y-2 border-t border-kith-border pt-4">
-        <div className="flex items-center justify-between text-[10px] font-mono uppercase text-kith-muted">
-          <span>MAX PRICE</span>
-          <span className="text-kith-bone font-bold">{filters.maxPrice.toLocaleString()} ETB</span>
-        </div>
-        <input
-          type="range"
-          min="5000"
-          max="250000"
-          step="5000"
-          value={filters.maxPrice}
-          onChange={(e) => onFilterChange({ maxPrice: Number(e.target.value) })}
-          className="w-full accent-kith-bone cursor-pointer"
-        />
       </div>
     </aside>
   );

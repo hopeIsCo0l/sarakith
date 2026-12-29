@@ -98,27 +98,15 @@ describe('productJsonLd', () => {
 
   const jsonLd = productJsonLd(product);
 
-  it('builds the offer from the catalogue record', () => {
+  it('describes the product from the catalogue record', () => {
     expect(jsonLd.name).toBe('Jinko 550W Panel');
     expect(jsonLd.sku).toBe('JKM-550');
     expect(jsonLd.url).toBe(`${SITE_URL}/catalog/jinko-550w`);
-
-    const offers = jsonLd.offers as Record<string, unknown>;
-    expect(offers.price).toBe(4200);
-    expect(offers.priceCurrency).toBe('ETB');
-    expect(offers.availability).toBe('https://schema.org/InStock');
   });
 
-  it('marks sold-out products as out of stock', () => {
-    const soldOut = productJsonLd({ ...product, stock_status: 'sold_out' } as Product);
-    const offers = soldOut.offers as Record<string, unknown>;
-    expect(offers.availability).toBe('https://schema.org/OutOfStock');
-  });
-
-  it('omits a zero price instead of advertising a free product', () => {
-    const free = productJsonLd({ ...product, price: 0 } as Product);
-    const offers = free.offers as Record<string, unknown>;
-    expect(offers).toBeUndefined();
+  it('does not publish the price, because products are sold by quote', () => {
+    expect(JSON.stringify(jsonLd)).not.toContain('4200');
+    expect(jsonLd.offers).toBeUndefined();
   });
 });
 

@@ -60,7 +60,7 @@ export default async function ServicesPage() {
         <div className="max-w-[1700px] mx-auto px-4 sm:px-8 space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-sara-red/10 border border-sara-red/30 text-sara-red dark:text-red-400 text-xs font-mono font-bold tracking-widest uppercase rounded-sm">
             <Terminal className="w-3.5 h-3.5" />
-            Sara Power Engineering Systems // Services Log
+            Sara Power Solution
           </div>
           <h1 className="text-3xl sm:text-5xl font-black font-mono tracking-widest text-kith-bone uppercase leading-tight">
             Turnkey Solar & Electrical Engineering Services
@@ -77,7 +77,7 @@ export default async function ServicesPage() {
           <div className="flex items-center justify-between border-b border-sara-red/20 pb-4">
             <h2 className="text-xs font-mono font-bold tracking-superwide text-sara-red dark:text-red-400 uppercase flex items-center gap-2">
               <Layers className="w-4 h-4" />
-              Available Engineering Procedures ({services.length})
+              Our services ({services.length})
             </h2>
           </div>
 
@@ -92,10 +92,10 @@ export default async function ServicesPage() {
         <section className="tech-panel p-8 sm:p-14 space-y-12 rounded-sm border border-sara-red/30">
           <div className="space-y-3 border-b border-sara-red/20 pb-6">
             <span className="text-xs font-mono font-bold tracking-superwide text-sara-red dark:text-red-400 uppercase block">
-              ENGINEERING PROTOCOL
+              How we work
             </span>
             <h2 className="text-2xl sm:text-3xl font-black font-mono tracking-widest text-kith-bone uppercase">
-              End-to-End System Deployment Pipeline
+              From site visit to working system
             </h2>
           </div>
 
@@ -131,7 +131,7 @@ export default async function ServicesPage() {
               className="w-full sm:w-auto px-8 py-3.5 bg-sara-red text-white hover:bg-sara-redLight border border-sara-red/60 text-xs font-mono font-bold tracking-widest uppercase flex items-center justify-center gap-3 transition-all shadow-[0_0_15px_rgba(111,15,16,0.35)] rounded-sm"
             >
               <Phone className="w-4 h-4" />
-              DIRECT LINE // {PRIMARY_PHONE}
+              Call {PRIMARY_PHONE}
             </a>
           </div>
         </section>

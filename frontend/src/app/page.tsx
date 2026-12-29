@@ -11,7 +11,8 @@ import {
   Users,
   Layers,
 } from 'lucide-react';
-import { getServerCategories } from '@/lib/server/data';
+import { getServerCategories, getServerProducts } from '@/lib/server/data';
+import { ProductCard } from '@/components/ProductCard';
 import { HeroCarousel } from '@/components/home/HeroCarousel';
 import { buildPageMetadata, JsonLd, websiteJsonLd } from '@/lib/server/seo';
 import { HOME_SEO_TITLE, HOME_SEO_DESCRIPTION, SEARCH_KEYWORDS } from '@/lib/constants';
@@ -27,8 +28,15 @@ export const metadata = buildPageMetadata({
 });
 
 export default async function HomePage() {
-  const categories = await getServerCategories();
+  const [categories, products] = await Promise.all([
+    getServerCategories(),
+    getServerProducts(),
+  ]);
   const parentCategories = categories.filter((c) => !c.parent_id);
+  // Fall back to the newest products so the "Featured Products" menu link
+  // always has a section to land on.
+  const starred = products.filter((p) => p.is_featured);
+  const featuredProducts = (starred.length > 0 ? starred : products).slice(0, 4);
 
   return (
     <div className="-mt-20 sm:-mt-24 space-y-20 pb-24 transition-colors">
@@ -42,7 +50,7 @@ export default async function HomePage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-sara-red/30 pb-4 gap-4">
           <div>
             <span className="text-[10px] font-mono font-bold tracking-superwide text-sara-red dark:text-red-400 uppercase block mb-1 flex items-center gap-2">
-              <Layers className="w-3 h-3" /> CATEGORY_INDEX
+              <Layers className="w-3 h-3" /> Categories
             </span>
             <h2 className="text-xl sm:text-2xl font-black font-mono tracking-widest text-kith-bone uppercase">
               Explore Our Catalogs
@@ -89,6 +97,27 @@ export default async function HomePage() {
                 </div>
               </div>
             </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Featured Products (target of the "Featured Products" menu link) */}
+      <section
+        id="featured"
+        aria-labelledby="featured-heading"
+        className="scroll-mt-24 sm:scroll-mt-28 max-w-[1700px] mx-auto px-4 sm:px-8 space-y-6"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-sara-red/30 pb-4 gap-4">
+          <h2 id="featured-heading" className="text-xl sm:text-2xl font-black font-mono tracking-widest text-kith-bone uppercase">
+            Featured Products
+          </h2>
+          <Link href="/catalog" className="text-sm underline text-kith-bone">
+            See the full catalog
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {featuredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </section>
@@ -171,7 +200,7 @@ export default async function HomePage() {
                 className="px-8 py-4 bg-sara-red text-white hover:bg-sara-redLight border border-sara-red/60 text-xs font-mono font-bold tracking-widest uppercase transition-all flex items-center gap-2 rounded-sm shadow-[0_0_20px_rgba(111,15,16,0.35)]"
               >
                 <Sun className="w-4 h-4" />
-                <span>INITIATE_CALCULATOR_PROTOCOL</span>
+                <span>Calculate my solar system</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -196,7 +225,7 @@ export default async function HomePage() {
             <div className="p-5 bg-kith-subBg/60 border border-sara-red/20 space-y-1.5 hover:border-sara-red/50 transition-colors rounded-sm">
               <div className="text-[9px] font-mono font-bold text-sara-red dark:text-red-400 tracking-widest uppercase">Direct Inquiry</div>
               <div className="text-sm font-black font-mono text-kith-bone uppercase">WhatsApp Output</div>
-              <div className="text-[10px] font-mono text-kith-muted">Pre-populated payloads</div>
+              <div className="text-[10px] font-mono text-kith-muted">Your results, ready to send</div>
             </div>
           </div>
         </div>

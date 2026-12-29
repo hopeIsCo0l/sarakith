@@ -5,7 +5,7 @@
 - Sara Solar homepage title, visible brand identity, WebSite data and business alias.
 - Consistent page title suffix and social site name; product-specific share images.
 - Canonical sitemap entries only, with product modification dates only when known.
-- Product offers only when a finite positive price is available. Quote-only products do not qualify for offer-based rich results; do not invent prices or reviews.
+- Products are sold by quote, so product markup publishes no offer or price. Quote-only products do not qualify for offer-based rich results; do not invent prices or reviews.
 - Visible calculator answers matching FAQ markup. FAQ markup does not promise a Google rich result.
 - Admin no-index metadata; admin/API excluded from crawl instructions.
 - Optional GOOGLE_SITE_VERIFICATION environment variable for Search Console HTML verification.

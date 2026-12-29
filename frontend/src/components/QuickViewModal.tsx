@@ -5,7 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { X, Phone, ShieldCheck, Tag, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Product } from '@/lib/types';
-import { PRIMARY_PHONE, WHATSAPP_LINK } from '@/lib/constants';
+import { PRIMARY_PHONE } from '@/lib/constants';
+import { productQuoteLink } from '@/lib/whatsapp';
 
 interface QuickViewModalProps {
   product: Product | null;
@@ -91,7 +92,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
             {/* Header info */}
             <div className="space-y-1">
               <div className="flex items-center justify-between text-xs font-mono text-kith-muted uppercase tracking-widest">
-                <span>{product.category?.name || 'SPECIAL CAPSULE'}</span>
+                <span>{product.category?.name || 'Solar equipment'}</span>
                 {product.sku && <span>SKU: {product.sku}</span>}
               </div>
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-kith-bone uppercase">
@@ -100,7 +101,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
               <div className="pt-1 flex items-center gap-3">
                 <span className="text-sm font-bold text-gray-500 uppercase tracking-widest flex items-center gap-1.5">
                   <Phone className="w-4 h-4 text-emerald-500" />
-                  Inquire for Pricing
+                  Price on request
                 </span>
                 <span className="px-2 py-0.5 text-[9px] font-mono tracking-widest uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">
                   {product.stock_status.replace('_', ' ')}
@@ -135,13 +136,13 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
           {/* Action CTAs */}
           <div className="space-y-3 border-t border-kith-border pt-6">
             <a
-              href={`${WHATSAPP_LINK}?text=${encodeURIComponent(`Hello Sara Power Solution plc, I am interested in technical specs and availability for ${product.name} (SKU: ${product.sku || 'N/A'})`)}`}
+              href={productQuoteLink(product)}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-3.5 px-4 bg-kith-btnPrimaryBg text-kith-btnPrimaryText hover:bg-kith-btnPrimaryHover text-xs font-mono tracking-widest uppercase font-bold flex items-center justify-center gap-2 transition-colors shadow-lg"
             >
               <Phone className="w-4 h-4 text-emerald-500" />
-              CONTACT VIA WHATSAPP ({PRIMARY_PHONE})
+              Ask for a quote on WhatsApp ({PRIMARY_PHONE})
             </a>
 
             <div className="flex items-center justify-between text-[10px] font-mono text-kith-darkMuted">

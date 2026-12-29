@@ -20,7 +20,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ products, onQuickView 
           NO MATCHING ITEMS FOUND IN CATALOG
         </h3>
         <p className="text-xs font-mono text-kith-muted max-w-md mx-auto">
-          Try resetting your active category, price threshold, or search queries to view all archival items.
+          Try another category or search, or reset the filters to see every product.
         </p>
       </div>
     );

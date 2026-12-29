@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Eye, Phone, ArrowRight, Terminal } from 'lucide-react';
 import { Product } from '@/lib/types';
-import { WHATSAPP_LINK } from '@/lib/constants';
+import { productQuoteLink } from '@/lib/whatsapp';
 
 interface ProductCardProps {
   product: Product;
@@ -29,10 +29,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
   };
 
   const stockLabels = {
-    in_stock: 'SYS_READY',
-    low_stock: 'LOW_RES',
-    preorder: 'PRE_SYNC',
-    sold_out: 'DEPLETED',
+    in_stock: 'In stock',
+    low_stock: 'Low stock',
+    preorder: 'Pre-order',
+    sold_out: 'Sold out',
   };
 
   return (
@@ -79,17 +79,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
               className="flex-1 py-2 px-4 bg-sara-red/20 text-sara-red dark:text-red-300 border border-sara-red/60 hover:bg-sara-red hover:text-white text-[10px] font-mono font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-colors shadow-[0_0_15px_rgba(111,15,16,0.3)]"
             >
               <Eye className="w-3.5 h-3.5" />
-              QUERY_DATA
+              Quick view
             </button>
           )}
 
           <a
-            href={`${WHATSAPP_LINK}?text=${encodeURIComponent(`[SECURE_COMMS] Requesting specs for HW_UNIT: ${product.name} (SKU: ${product.sku || 'N/A'})`)}`}
+            href={productQuoteLink(product)}
             target="_blank"
             rel="noopener noreferrer"
             className="p-2 min-w-[40px] min-h-[40px] flex items-center justify-center bg-sara-red/20 text-sara-red dark:text-red-400 border border-sara-red/50 hover:bg-sara-red hover:text-white transition-colors shadow-[0_0_15px_rgba(111,15,16,0.3)] rounded-sm"
-            title={`Inquire via WhatsApp for ${product.name}`}
-            aria-label={`Inquire via WhatsApp for ${product.name}`}
+            title={`Ask for a quote on WhatsApp: ${displayName}`}
+            aria-label={`Ask for a quote on WhatsApp: ${displayName}`}
           >
             <Phone className="w-4 h-4" />
           </a>
@@ -101,7 +101,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
         <div>
           {/* Category & Details */}
           <div className="flex items-center justify-between text-[9px] font-mono font-bold tracking-superwide text-sara-red dark:text-red-400 uppercase mb-3">
-            <span className="flex items-center gap-1.5"><Terminal className="w-3 h-3" /> {product.category?.name || 'CLASS_UNDEF'}</span>
+            <span className="flex items-center gap-1.5"><Terminal className="w-3 h-3" /> {product.category?.name || 'Solar equipment'}</span>
             {product.details?.brand && (
               <span className="truncate max-w-[120px] text-kith-muted">
                 {product.details.brand}
@@ -117,18 +117,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
           </Link>
         </div>
 
-        <div className="mt-4 pt-4 border-t border-sara-red/20 flex items-center justify-between">
-          <span className="text-[10px] font-mono font-bold text-sara-red dark:text-red-400 uppercase tracking-superwide flex items-center gap-1.5">
-            <Phone className="w-3 h-3" />
-            REQUEST_ESTIMATE
-          </span>
+        <div className="mt-4 pt-4 border-t border-sara-red/20 space-y-3">
+          <p className="text-xs font-bold text-kith-bone">Price on request</p>
+          <div className="flex items-center justify-between gap-3">
+            <a
+              href={productQuoteLink(product)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Ask for a quote on WhatsApp: ${displayName}`}
+              className="flex-1 min-h-[44px] px-3 bg-sara-red hover:bg-sara-redLight text-white text-xs font-bold flex items-center justify-center gap-2 rounded-sm transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5" />
+              Ask for a quote
+            </a>
 
-          <Link
-            href={`/catalog/${product.slug}`}
-            className="w-7 h-7 bg-sara-red/10 border border-sara-red/30 flex items-center justify-center text-sara-red dark:text-red-400 group-hover:bg-sara-red group-hover:text-white group-hover:shadow-[0_0_10px_rgba(111,15,16,0.4)] transition-all"
-          >
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+            <Link
+              href={`/catalog/${product.slug}`}
+              aria-label={`View details: ${displayName}`}
+              className="w-11 h-11 flex-shrink-0 bg-sara-red/10 border border-sara-red/30 flex items-center justify-center text-sara-red dark:text-red-400 group-hover:bg-sara-red group-hover:text-white group-hover:shadow-[0_0_10px_rgba(111,15,16,0.4)] transition-all"
+            >
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </div>

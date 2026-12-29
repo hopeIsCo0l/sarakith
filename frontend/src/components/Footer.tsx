@@ -119,7 +119,7 @@ export const Footer: React.FC = () => {
             {/* Admin-Managed Social Platforms */}
             <div className="pt-2 space-y-2">
               <div className="text-[10px] font-mono uppercase tracking-widest text-sara-red dark:text-red-400 font-bold">
-                OFFICIAL SOCIAL TELEMETRY
+                Follow us
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 {telegramUrl && (
