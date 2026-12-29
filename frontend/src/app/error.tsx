@@ -22,7 +22,7 @@ export default function Error({
       </div>
 
       <h1 className="text-2xl sm:text-3xl font-black font-mono tracking-widest text-kith-bone uppercase">
-        SYSTEM FAULT
+        Something went wrong
       </h1>
       <p className="text-xs font-mono text-kith-muted max-w-xl mx-auto">
         The page could not be loaded. The catalog service may be temporarily

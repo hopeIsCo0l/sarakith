@@ -781,7 +781,7 @@ Inquiries: ${PRIMARY_PHONE} (WhatsApp)`;
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 text-[10px] font-mono tracking-superwide uppercase text-amber-500">
             <Sparkles className="w-3.5 h-3.5 animate-spin-slow" />
-            <span>FR-2 // AUTOMATED SOLAR SIZING & RECOMMENDATION ENGINE</span>
+            <span>Solar system calculator</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-kith-bone flex items-center gap-3">
             <Sun className="w-6 h-6 text-amber-500" />

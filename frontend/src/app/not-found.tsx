@@ -7,11 +7,11 @@ export default function NotFound() {
         Error 404
       </div>
       <h1 className="text-3xl sm:text-5xl font-black font-mono tracking-widest text-kith-bone uppercase">
-        RECORD NOT FOUND
+        Page not found
       </h1>
       <p className="text-xs font-mono text-kith-muted max-w-xl mx-auto">
-        The page or equipment you requested is not in the registry. It may have
-        been retired, renamed, or never existed.
+        We could not find the page or product you asked for. It may have been
+        moved or renamed.
       </p>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
         <Link

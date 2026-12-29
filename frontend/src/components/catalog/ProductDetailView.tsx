@@ -6,7 +6,8 @@ import Link from 'next/link';
 import { Phone, ArrowLeft, ShieldCheck, Truck, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Product } from '@/lib/types';
 import { ProductCard } from '@/components/ProductCard';
-import { PRIMARY_PHONE, WHATSAPP_LINK } from '@/lib/constants';
+import { PRIMARY_PHONE } from '@/lib/constants';
+import { productQuoteLink } from '@/lib/whatsapp';
 
 interface ProductDetailViewProps {
   product: Product;
@@ -98,7 +99,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           {/* Main Info Header */}
           <div className="space-y-3 border-b border-kith-border pb-6">
             <div className="flex items-center justify-between text-xs font-mono text-kith-muted uppercase tracking-widest">
-              <span>{product.category?.name || 'SPECIAL DROP'}</span>
+              <span>{product.category?.name || 'Solar equipment'}</span>
               {product.sku && <span>SKU: {product.sku}</span>}
             </div>
 
@@ -109,7 +110,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             <div className="flex items-baseline gap-4 pt-2">
               <span className="text-sm font-bold text-gray-500 uppercase tracking-widest flex items-center gap-1.5">
                 <Phone className="w-4 h-4 text-emerald-500" />
-                Inquire for Current Pricing
+                Price on request
               </span>
 
               <span className="px-2.5 py-1 text-[10px] font-mono tracking-widest uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">
@@ -132,7 +133,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           {product.details && Object.keys(product.details).length > 0 && (
             <div className="space-y-3 border-t border-kith-border pt-6">
               <h2 className="text-[10px] font-mono tracking-superwide uppercase text-sara-red dark:text-red-400 font-bold">
-                EQUIPMENT TECHNICAL SPECIFICATIONS MATRIX
+                Technical specifications
               </h2>
               <div className="divide-y divide-kith-border/60 text-xs font-mono">
                 {Object.entries(product.details)
@@ -152,13 +153,13 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           {/* WhatsApp Direct Contact CTA */}
           <div className="space-y-4 border-t border-kith-border pt-6">
             <a
-              href={`${WHATSAPP_LINK}?text=${encodeURIComponent(`Hello Sara Power Solution plc, I am inquiring about product specs and availability for ${product.name} (SKU: ${product.sku || 'N/A'})`)}`}
+              href={productQuoteLink(product)}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-4 px-6 bg-kith-btnPrimaryBg text-kith-btnPrimaryText hover:bg-kith-btnPrimaryHover text-xs font-mono tracking-widest uppercase font-bold flex items-center justify-center gap-2 transition-all shadow-xl"
             >
               <Phone className="w-4 h-4 text-emerald-500" />
-              CONTACT VIA WHATSAPP ({PRIMARY_PHONE})
+              Ask for a quote on WhatsApp ({PRIMARY_PHONE})
             </a>
 
             {/* Service & Delivery Badges */}
@@ -188,7 +189,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         <section className="space-y-6 border-t border-kith-border pt-12">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-mono tracking-widest uppercase text-kith-bone font-bold">
-              RELATED ARCHIVAL SELECTIONS
+              Related products
             </h2>
             <Link href="/catalog" className="text-xs font-mono text-kith-muted hover:text-kith-bone uppercase">
               VIEW ALL →

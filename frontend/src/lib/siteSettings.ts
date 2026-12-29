@@ -168,7 +168,7 @@ export const DEFAULT_SITE_SETTINGS: Record<string, { key: string; name: string; 
   contact_whatsapp: {
     key: 'contact_whatsapp',
     name: 'WhatsApp Direct Contact Link',
-    url: 'https://wa.me/251911234567',
+    url: 'https://wa.me/251910809090',
     category: 'contact',
     alt_text: 'Direct WhatsApp chat URL',
   },

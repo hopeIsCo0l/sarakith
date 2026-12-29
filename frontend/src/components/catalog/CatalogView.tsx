@@ -17,7 +17,6 @@ const INITIAL_FILTERS: FilterState = {
   categorySlug: 'all',
   searchQuery: '',
   stockStatus: 'all',
-  maxPrice: 250000,
   sortBy: 'featured',
 };
 
@@ -69,13 +68,9 @@ export const CatalogView: React.FC<CatalogViewProps> = ({ categories, products }
           return false;
         }
 
-        if (p.price > filters.maxPrice) return false;
-
         return true;
       })
       .sort((a, b) => {
-        if (filters.sortBy === 'price-asc') return a.price - b.price;
-        if (filters.sortBy === 'price-desc') return b.price - a.price;
         if (filters.sortBy === 'newest') {
           return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
         }
@@ -101,7 +96,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({ categories, products }
         <div className="max-w-[1700px] mx-auto px-4 sm:px-8 space-y-4">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-sara-red/10 border border-sara-red/30 text-sara-red dark:text-red-400 rounded-sm text-[10px] font-mono font-bold tracking-widest uppercase">
             <Terminal className="w-3.5 h-3.5" />
-            Sara Power Solution // Hardware Registry
+            Sara Power Solution
           </div>
           <h1 className="text-3xl sm:text-5xl font-black font-mono tracking-widest text-kith-bone uppercase">
             Solar Equipment Catalog
@@ -197,7 +192,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({ categories, products }
                   href="/calculator"
                   className="px-6 py-2.5 bg-sara-red hover:bg-sara-redLight text-white text-xs font-mono font-bold tracking-widest uppercase rounded-sm flex items-center justify-center gap-2 flex-shrink-0 transition-all shadow-[0_0_15px_rgba(111,15,16,0.3)]"
                 >
-                  <span>Launch Sizer</span>
+                  <span>Open the calculator</span>
                   <span>→</span>
                 </a>
               </div>

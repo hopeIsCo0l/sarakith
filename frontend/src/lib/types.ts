@@ -84,8 +84,7 @@ export interface FilterState {
   categorySlug: string;
   searchQuery: string;
   stockStatus: string;
-  maxPrice: number;
-  sortBy: 'featured' | 'price-asc' | 'price-desc' | 'newest';
+  sortBy: 'featured' | 'newest';
 }
 
 export interface SiteSetting {

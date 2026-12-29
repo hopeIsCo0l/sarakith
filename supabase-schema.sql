@@ -578,7 +578,7 @@ VALUES
 (
     'contact_whatsapp',
     'WhatsApp Direct Contact Link',
-    'https://wa.me/251911234567',
+    'https://wa.me/251910809090',
     'contact',
     'Direct WhatsApp chat URL',
     'Full https URL'
