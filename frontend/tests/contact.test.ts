@@ -7,6 +7,7 @@ import {
   WHATSAPP_LINK,
   WHATSAPP_NUMBER,
   telHref,
+  whatsappHref,
 } from '@/lib/constants';
 import { DEFAULT_SITE_SETTINGS } from '@/lib/siteSettings';
 
@@ -14,6 +15,10 @@ describe('contact details', () => {
   it('builds a dialable link from a formatted number', () => {
     expect(telHref('+251 91 080 9090')).toBe('tel:+251910809090');
     expect(telHref('091-080-9090')).toBe('tel:0910809090');
+  });
+
+  it('cleans a WhatsApp link stored with spaces', () => {
+    expect(whatsappHref('https://wa.me/251 910 80 90 90')).toBe(WHATSAPP_LINK);
   });
 
   it('uses the same number for calls and WhatsApp', () => {

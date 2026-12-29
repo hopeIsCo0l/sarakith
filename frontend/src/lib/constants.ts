@@ -18,6 +18,11 @@ export function telHref(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, '')}`;
 }
 
+/** Removes spaces from a stored WhatsApp link, which wa.me does not accept in a number. */
+export function whatsappHref(url: string): string {
+  return url.replace(/\s+/g, '');
+}
+
 /**
  * Canonical public origin. NEXT_PUBLIC_SITE_URL overrides this at build time
  * (useful for preview deployments); the constant keeps canonical tags, the

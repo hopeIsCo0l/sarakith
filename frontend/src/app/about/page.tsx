@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { getServerSiteSettings, readSetting } from '@/lib/server/data';
 import { buildPageMetadata, JsonLd, breadcrumbJsonLd } from '@/lib/server/seo';
-import { telHref, BUSINESS_HOURS, PRIMARY_PHONE, PHYSICAL_ADDRESS, OFFICIAL_EMAIL, WHATSAPP_LINK } from '@/lib/constants';
+import { telHref, whatsappHref, BUSINESS_HOURS, PRIMARY_PHONE, PHYSICAL_ADDRESS, OFFICIAL_EMAIL, WHATSAPP_LINK } from '@/lib/constants';
 
 export const revalidate = 300;
 
@@ -45,7 +45,7 @@ export default async function AboutPage() {
   const primaryPhone = getSettingValue('contact_phone_primary', PRIMARY_PHONE);
   const officialEmail = getSettingValue('contact_email', OFFICIAL_EMAIL);
   const businessHours = getSettingValue('contact_business_hours', BUSINESS_HOURS);
-  const whatsappUrl = getSettingValue('contact_whatsapp', WHATSAPP_LINK);
+  const whatsappUrl = whatsappHref(getSettingValue('contact_whatsapp', WHATSAPP_LINK));
 
   const statMW = getSettingValue('stat_installed_mw', '5.5+ MW');
   const statProjects = getSettingValue('stat_completed_projects', '500+');
