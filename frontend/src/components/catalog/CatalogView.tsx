@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import { Category, FilterState, Product } from '@/lib/types';
+import { displayName } from '@/lib/displayName';
 import { FilterSidebar } from '@/components/FilterSidebar';
 import { ProductGridSection } from '@/components/ProductGridSection';
 import { Zap, Terminal } from 'lucide-react';
@@ -94,7 +95,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({ categories, products }
       <div className="border-b border-sara-red/30 bg-kith-subBg/80 pt-12 pb-10 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-80 h-80 bg-sara-red/10 rounded-full blur-3xl pointer-events-none -z-10" />
         <div className="max-w-[1700px] mx-auto px-4 sm:px-8 space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-sara-red/10 border border-sara-red/30 text-sara-red dark:text-red-400 rounded-sm text-[10px] font-mono font-bold tracking-widest uppercase">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-sara-red/10 border border-sara-red/30 text-sara-red dark:text-red-400 rounded-sm text-xs font-mono font-bold tracking-widest uppercase">
             <Terminal className="w-3.5 h-3.5" />
             Sara Power Solution
           </div>
@@ -126,7 +127,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({ categories, products }
                       <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent z-10 opacity-90 pointer-events-none"></div>
                       <Image
                         src={selectedCategoryObj.image_url}
-                        alt={selectedCategoryObj.name}
+                        alt={displayName(selectedCategoryObj.name)}
                         fill
                         className="absolute inset-0 object-cover z-0 opacity-80"
                       />
@@ -139,7 +140,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({ categories, products }
                     <div className="w-12 h-[2px] bg-sara-red mb-6"></div>
                     <div className="flex flex-col max-w-4xl">
                       <h2 className={`text-4xl sm:text-6xl font-black font-sans uppercase leading-[0.9] tracking-widest mb-4 ${selectedCategoryObj.image_url ? 'text-white drop-shadow-2xl' : 'text-kith-bone'}`}>
-                        {selectedCategoryObj.name}
+                        {displayName(selectedCategoryObj.name)}
                       </h2>
 
                       {selectedCategoryObj.description && (
@@ -155,7 +156,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({ categories, products }
                   <div className="space-y-4">
                     <div className="flex items-center gap-4">
                       <div className="h-px bg-kith-border flex-1" />
-                      <h3 className="text-[10px] font-mono tracking-superwide text-sara-red dark:text-red-400 uppercase font-bold">
+                      <h3 className="text-xs font-mono tracking-superwide text-sara-red dark:text-red-400 uppercase font-bold">
                         Filter By System Type
                       </h3>
                       <div className="h-px bg-kith-border flex-1" />
@@ -167,7 +168,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({ categories, products }
                           onClick={() => handleFilterChange({ categorySlug: sub.slug })}
                           className="px-6 py-3 bg-kith-subBg border border-kith-border hover:border-sara-red/50 hover:bg-sara-red/5 text-xs font-mono font-bold tracking-widest text-kith-bone uppercase transition-all shadow-md group flex items-center gap-2"
                         >
-                          <span>{sub.name}</span>
+                          <span>{displayName(sub.name)}</span>
                           <span className="opacity-0 w-0 overflow-hidden group-hover:w-auto group-hover:opacity-100 group-hover:ml-1 transition-all text-sara-red dark:text-red-400">
                             →
                           </span>

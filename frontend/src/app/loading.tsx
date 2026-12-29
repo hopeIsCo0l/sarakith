@@ -13,7 +13,7 @@ export default function Loading() {
           />
         ))}
       </div>
-      <p className="text-[10px] font-mono tracking-superwide text-kith-muted uppercase">
+      <p className="text-xs font-mono tracking-superwide text-kith-muted uppercase">
         Loading…
       </p>
     </div>

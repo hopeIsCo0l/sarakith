@@ -4,7 +4,6 @@ export const HOME_SEO_DESCRIPTION = 'Sara Solar by Sara Power Solution PLC suppl
 export const COMPANY_NAME = 'Sara Power Solution plc';
 export const COMPANY_SHORT_NAME = 'Sara Power Solution';
 export const BRAND_TAGLINE = 'Empowering Energy Excellence — Premium Solar Power Systems & Solutions';
-export const HERO_HEADER = 'ADVANCED SOLAR ENERGY EQUIPMENT';
 export const SHORT_ABOUT_US = 'Sara Power Solution plc is a premier supplier based in Addis Ababa, Ethiopia, specializing in high-efficiency solar panels, hybrid inverters, and deep-cycle solar batteries.';
 
 export const PRIMARY_EMAIL = 'info@sarasolars.com';

@@ -39,13 +39,18 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        mono: ['Inter', 'sans-serif'],
-        display: ['Outfit', 'sans-serif'],
+        sans: ['var(--font-archivo)', 'Arial', 'sans-serif'],
+        mono: ['var(--font-archivo)', 'Arial', 'sans-serif'],
+        display: ['var(--font-archivo)', 'Arial', 'sans-serif'],
+      },
+      fontWeight: {
+        black: '700',
       },
       letterSpacing: {
-        kith: '0.15em',
-        superwide: '0.3em',
+        wider: '0.01em',
+        widest: '0.02em',
+        kith: '0.02em',
+        superwide: '0.03em',
       },
     },
   },

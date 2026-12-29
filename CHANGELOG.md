@@ -8,11 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+- **3D homepage hero** — a solar house where visitors drag the sun through the day to see the panels, inverter and battery work together. Each part links to its catalog. It follows the light and dark theme, and shows a still picture until the 3D code loads or where WebGL is missing.
+- **3D catalog tiles** — tiles lean toward the pointer and swing in on scroll. Names sit below the photo, and the gap under the large tile is gone.
+
 ### Fixed
 - **AI Assistant sizing** — the assistant now counts every appliance and quantity in a typed list (its own example is 890 W, previously sized as 150 W), shows the breakdown, and uses the same sizing engine as the calculator page.
 - **Desktop menu overlap** — menu links no longer run underneath the centred logo; screens narrower than 1280px use the menu button.
 
 ### Changed
+- **New typeface** — Archivo replaces Inter and Outfit on every page, served from our own site instead of Google.
+- **Homepage sections** are shorter and easier to read. The banner photos from the admin panel now appear behind the calculator section.
+- Common misspellings in stored names, such as "invertor", are corrected on display.
 - **Calculator back in the menu** — it sits next to the catalog, with the AI Assistant on the right.
 - **Tap-to-call phone numbers** — the number in the navbar, footer, About page, Services page and calculator notes now starts a phone call; buttons labelled WhatsApp still open WhatsApp.
 - Default contact settings now read from `frontend/src/lib/constants.ts`, so the footer and About page can no longer drift from the rest of the site.

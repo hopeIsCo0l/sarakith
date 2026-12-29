@@ -30,12 +30,12 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ products, onQuickView 
     <div className="w-full space-y-4">
       {/* Grid Toolbar Controls */}
       <div className="flex items-center justify-between px-2 py-1 text-xs font-mono text-kith-muted">
-        <span className="uppercase tracking-widest text-[11px]">
+        <span className="uppercase tracking-widest text-xs">
           SHOWING {products.length} CATALOG ITEMS
         </span>
 
         <div className="hidden sm:flex items-center gap-2">
-          <span className="text-[10px] text-kith-darkMuted uppercase">GRID VIEW:</span>
+          <span className="text-xs text-kith-darkMuted uppercase">GRID VIEW:</span>
           <button
             onClick={() => setGridCols(2)}
             className={`p-1.5 border transition-colors ${

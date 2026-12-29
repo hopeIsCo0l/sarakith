@@ -265,7 +265,7 @@ export const AIChat: React.FC = () => {
         type="button"
         onClick={() => setIsOpen((v) => !v)}
         aria-label={isOpen ? 'Close AI assistant' : 'Open AI assistant'}
-        className={`fixed bottom-5 right-5 z-[60] flex items-center justify-center w-14 h-14 rounded-full shadow-lg transition-all duration-300 print:hidden ${
+        className={`fixed bottom-5 right-5 z-[60] flex items-center justify-center w-14 h-14 rounded-full shadow-lg ring-2 ring-white/80 transition-all duration-300 print:hidden ${
           isOpen
             ? 'bg-slate-800 dark:bg-slate-700 text-white scale-95'
             : 'bg-sara-red hover:bg-sara-redLight text-white shadow-[0_0_24px_rgba(111,15,16,0.45)] hover:scale-105'
@@ -288,7 +288,7 @@ export const AIChat: React.FC = () => {
             </div>
             <div className="flex-1 min-w-0">
               <div className="font-semibold text-sm leading-tight">Sara AI Assistant</div>
-              <div className="text-[11px] text-white/80 flex items-center gap-1">
+              <div className="text-xs text-white/80 flex items-center gap-1">
                 <Zap className="w-3 h-3 text-amber-300" />
                 Solar sizing & product help
               </div>
@@ -348,7 +348,7 @@ export const AIChat: React.FC = () => {
                           key={opt}
                           type="button"
                           onClick={() => onOption(opt)}
-                          className="text-left text-[11px] font-medium px-2.5 py-1.5 rounded-full border border-sara-red/40 text-sara-red dark:text-red-400 hover:bg-sara-red/10 transition-colors"
+                          className="text-left text-xs font-medium px-2.5 py-1.5 rounded-full border border-sara-red/40 text-sara-red dark:text-red-400 hover:bg-sara-red/10 transition-colors"
                         >
                           {opt}
                         </button>
@@ -370,7 +370,7 @@ export const AIChat: React.FC = () => {
             )}
           </div>
 
-          <div className="px-3 py-1.5 border-t border-slate-200 dark:border-kith-border bg-white dark:bg-kith-subBg flex gap-2 text-[10px] font-medium uppercase tracking-wide text-slate-500 dark:text-kith-muted">
+          <div className="px-3 py-1.5 border-t border-slate-200 dark:border-kith-border bg-white dark:bg-kith-subBg flex gap-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-kith-muted">
             <Link href="/calculator" className="hover:text-sara-red transition-colors flex items-center gap-0.5">
               Calculator <ArrowRight className="w-3 h-3" />
             </Link>

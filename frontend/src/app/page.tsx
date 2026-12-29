@@ -1,21 +1,12 @@
 import Link from 'next/link';
-import Image from 'next/image';
-import {
-  ArrowRight,
-  Sun,
-  ShieldCheck,
-  Zap,
-  Terminal,
-  Building2,
-  Award,
-  Users,
-  Layers,
-} from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { getServerCategories, getServerProducts } from '@/lib/server/data';
 import { ProductCard } from '@/components/ProductCard';
-import { HeroCarousel } from '@/components/home/HeroCarousel';
+import { BannerBackdrop } from '@/components/home/BannerBackdrop';
+import { CategoryTile } from '@/components/home/CategoryTile';
+import { SolarDayHero } from '@/components/home/SolarDayHero';
 import { buildPageMetadata, JsonLd, websiteJsonLd } from '@/lib/server/seo';
-import { HOME_SEO_TITLE, HOME_SEO_DESCRIPTION, SEARCH_KEYWORDS } from '@/lib/constants';
+import { HOME_SEO_TITLE, HOME_SEO_DESCRIPTION, SEARCH_KEYWORDS, WHATSAPP_LINK } from '@/lib/constants';
 
 export const revalidate = 300;
 
@@ -27,267 +18,209 @@ export const metadata = buildPageMetadata({
   keywords: SEARCH_KEYWORDS,
 });
 
+const BUYING_GUIDE = [
+  {
+    title: 'Solar panels and roof space',
+    text: 'Panel wattage alone does not determine daily energy production. Shade, roof orientation, available space and seasonal sunlight affect the array size your home or business needs.',
+    href: '/catalog',
+    link: 'Browse solar panels and equipment',
+  },
+  {
+    title: 'Inverters and battery backup',
+    text: 'Size the inverter for appliances running together and their starting loads. Choose battery capacity for the energy needed during backup, then check battery voltage and inverter compatibility.',
+    href: '/calculator',
+    link: 'Estimate your solar and battery size',
+  },
+  {
+    title: 'Installation and quotations',
+    text: 'A complete quotation should cover equipment, mounting, cables, electrical protection and installation. Share your appliance list and location so a site assessment can confirm the design and total cost.',
+    href: '/services',
+    link: 'Explore solar installation services',
+  },
+];
+
+const STRENGTHS = [
+  {
+    title: 'Complete solar solutions',
+    text: 'Tier-1 monocrystalline panels, hybrid pure sine wave inverters, MPPT controllers, and long-life lithium battery storage systems designed for Ethiopian conditions.',
+  },
+  {
+    title: 'Verified technical specs',
+    text: 'Detailed voltage rating, frequency response, wattage output, and dimensional specifications rigorously verified for every single catalog item.',
+  },
+  {
+    title: 'Factory Direct Tier-1',
+    text: 'Directly partnered with global Tier-1 leaders for genuine, high-efficiency equipment with full manufacturer warranties.',
+  },
+  {
+    title: 'Local 5-Year Warranty',
+    text: 'No international shipping delays. Local hardware replacement and technical servicing center in Addis Ababa.',
+  },
+  {
+    title: 'Turnkey Installation',
+    text: 'Site load auditing, certified electrical sizing, structural mounting, and preventative telemetry maintenance.',
+  },
+];
+
+const WRAP = 'max-w-[1700px] mx-auto px-4 sm:px-8';
+const SECTION_TITLE = 'font-display text-3xl sm:text-4xl leading-tight text-kith-bone';
+
 export default async function HomePage() {
   const [categories, products] = await Promise.all([
     getServerCategories(),
     getServerProducts(),
   ]);
-  const parentCategories = categories.filter((c) => !c.parent_id);
+  const parentCategories = categories.filter((c) => !c.parent_id && c.slug !== 'all');
+  // A double-size first tile fills a three-column grid only for some counts.
+  const largeFirstTile = parentCategories.length >= 3 && parentCategories.length % 3 === 0;
+
   // Fall back to the newest products so the "Featured Products" menu link
   // always has a section to land on.
   const starred = products.filter((p) => p.is_featured);
   const featuredProducts = (starred.length > 0 ? starred : products).slice(0, 4);
 
+  const catalogLink = (pattern: RegExp) => {
+    const match = parentCategories.find((c) => pattern.test(`${c.slug} ${c.name}`));
+    return match ? `/catalog?category=${match.slug}` : '/catalog';
+  };
+
   return (
-    <div className="-mt-20 sm:-mt-24 space-y-20 pb-24 transition-colors">
+    <div className="-mt-20 sm:-mt-24">
       <JsonLd data={websiteJsonLd()} />
 
-      {/* Hero Section */}
-      <HeroCarousel />
+      <SolarDayHero
+        links={{
+          panels: catalogLink(/panel/i),
+          inverter: catalogLink(/invert/i),
+          battery: catalogLink(/batter/i),
+          lantern: catalogLink(/lantern/i),
+        }}
+      />
 
-      {/* Parent Categories Section */}
-      <section className="max-w-[1700px] mx-auto px-4 sm:px-8 space-y-6 relative z-10 pt-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-sara-red/30 pb-4 gap-4">
-          <div>
-            <span className="text-[10px] font-mono font-bold tracking-superwide text-sara-red dark:text-red-400 uppercase block mb-1 flex items-center gap-2">
-              <Layers className="w-3 h-3" /> Categories
-            </span>
-            <h2 className="text-xl sm:text-2xl font-black font-mono tracking-widest text-kith-bone uppercase">
-              Explore Our Catalogs
-            </h2>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-10">
-          {parentCategories.map((cat, index) => (
-            <Link
-              key={cat.id}
-              href={`/catalog?category=${cat.slug}`}
-              className={`group relative overflow-hidden bg-transparent rounded-sm border border-white/5 transition-all duration-700 hover:border-sara-red/40 hover:shadow-2xl flex flex-col ${index === 0 ? 'lg:col-span-2 lg:row-span-2 h-[400px] lg:h-[632px]' : 'h-[350px]'}`}
-            >
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-100 transition-opacity duration-700 z-10 pointer-events-none"></div>
-
-              {cat.image_url ? (
-                <Image
-                  src={cat.image_url}
-                  alt={cat.name}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="absolute inset-0 object-cover transition-transform duration-1000 group-hover:scale-[1.03] z-0 opacity-100"
-                />
-              ) : (
-                <div className="absolute inset-0 bg-kith-subBg flex items-center justify-center z-0">
-                  <span className="text-xs font-mono text-kith-muted uppercase">No Image</span>
-                </div>
-              )}
-
-              <div className="relative z-20 flex flex-col justify-end h-full p-6 sm:p-10">
-                <div className="w-10 h-[2px] bg-sara-red mb-4 sm:mb-6 transform origin-left transition-transform duration-500 scale-x-50 group-hover:scale-x-100"></div>
-
-                <h3 className={`font-black font-sans uppercase text-white tracking-widest drop-shadow-2xl leading-[0.9] ${index === 0 ? 'text-4xl sm:text-6xl mb-4' : 'text-2xl sm:text-3xl mb-3'}`}>
-                  {cat.name}
-                </h3>
-
-                <div className="flex items-center gap-3 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                  <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-superwide text-gray-300 group-hover:text-white transition-colors">
-                    Explore Collection
-                  </span>
-                  <div className="w-6 h-[1px] bg-sara-red"></div>
-                  <ArrowRight className="w-4 h-4 text-sara-red" />
-                </div>
-              </div>
-            </Link>
+      <section aria-labelledby="catalogs-heading" className={`${WRAP} py-16 sm:py-24`}>
+        <h2 id="catalogs-heading" className={SECTION_TITLE}>
+          Explore our catalogs
+        </h2>
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
+          {parentCategories.map((category, index) => (
+            <CategoryTile key={category.id} category={category} large={largeFirstTile && index === 0} />
           ))}
         </div>
       </section>
 
-      {/* Featured Products (target of the "Featured Products" menu link) */}
+      {/* Target of the "Featured Products" menu link */}
       <section
         id="featured"
         aria-labelledby="featured-heading"
-        className="scroll-mt-24 sm:scroll-mt-28 max-w-[1700px] mx-auto px-4 sm:px-8 space-y-6"
+        className="scroll-mt-16 sm:scroll-mt-20 bg-kith-subBg"
       >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-sara-red/30 pb-4 gap-4">
-          <h2 id="featured-heading" className="text-xl sm:text-2xl font-black font-mono tracking-widest text-kith-bone uppercase">
-            Featured Products
-          </h2>
-          <Link href="/catalog" className="text-sm underline text-kith-bone">
-            See the full catalog
-          </Link>
+        <div className={`${WRAP} py-16 sm:py-24`}>
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <h2 id="featured-heading" className={SECTION_TITLE}>
+              Featured products
+            </h2>
+            <Link href="/catalog" className="inline-flex min-h-[44px] items-center font-semibold text-kith-bone underline underline-offset-4">
+              See the full catalog
+            </Link>
+          </div>
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {featuredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+            {featuredProducts.length < 4 && (
+              <div
+                className={`flex flex-col justify-between gap-8 rounded-lg bg-sara-red p-7 text-white sm:p-9 ${
+                  featuredProducts.length === 2 ? 'sm:col-span-2' : featuredProducts.length < 2 ? 'lg:col-span-3' : ''
+                }`}
+              >
+                <div>
+                  <h3 className="font-display text-2xl leading-tight sm:text-3xl">Not sure what you need?</h3>
+                  <p className="mt-3 max-w-md text-base leading-relaxed text-white/90">
+                    Send us your appliance list and location on WhatsApp, and we will help you choose the equipment.
+                  </p>
+                </div>
+                <a
+                  href={WHATSAPP_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[52px] items-center gap-2 self-start rounded-md bg-white px-6 text-base font-semibold text-[#4a0a0b] transition-colors hover:bg-[#f7e9e4]"
+                >
+                  <MessageCircle className="h-5 w-5" />
+                  Ask on WhatsApp
+                </a>
+              </div>
+            )}
+          </div>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {featuredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+      </section>
+
+      <section aria-labelledby="solar-buying-heading" className={`${WRAP} py-16 sm:py-24`}>
+        <h2 id="solar-buying-heading" className={SECTION_TITLE}>
+          Choosing a solar system in Ethiopia
+        </h2>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-kith-muted sm:text-lg">
+          Start with the appliances you need to power, how many hours they run, and how long you need backup during an outage.
+          Sara Solar supplies panels, inverters and battery storage from Addis Ababa, with engineering services to help match the equipment to your site.
+        </p>
+        <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
+          {BUYING_GUIDE.map((item) => (
+            <article key={item.title} className="flex flex-col border-t-2 border-sara-red pt-5 dark:border-red-400">
+              <h3 className="font-display text-xl text-kith-bone">{item.title}</h3>
+              <p className="mt-3 flex-1 text-base leading-relaxed text-kith-muted">{item.text}</p>
+              <Link href={item.href} className="mt-4 inline-flex min-h-[44px] items-center font-semibold text-kith-bone underline underline-offset-4">
+                {item.link}
+              </Link>
+            </article>
           ))}
         </div>
       </section>
 
-      <section className="max-w-[1700px] mx-auto px-4 sm:px-8 space-y-6" aria-labelledby="solar-buying-heading">
-        <h2 id="solar-buying-heading" className="text-2xl sm:text-3xl font-bold text-kith-bone">
-          Choosing a solar system in Ethiopia
-        </h2>
-        <p className="text-sm text-kith-muted max-w-3xl leading-relaxed">
-          Start with the appliances you need to power, how many hours they run, and how long you need backup during an outage.
-          Sara Solar supplies panels, inverters and battery storage from Addis Ababa, with engineering services to help match the equipment to your site.
-        </p>
-        <div className="grid md:grid-cols-3 gap-6">
-          <article className="tech-panel p-6 space-y-3">
-            <h3 className="text-lg font-bold text-kith-bone">Solar panels and roof space</h3>
-            <p className="text-sm text-kith-muted leading-relaxed">Panel wattage alone does not determine daily energy production. Shade, roof orientation, available space and seasonal sunlight affect the array size your home or business needs.</p>
-            <Link href="/catalog" className="inline-block underline text-kith-bone">Browse solar panels and equipment</Link>
-          </article>
-          <article className="tech-panel p-6 space-y-3">
-            <h3 className="text-lg font-bold text-kith-bone">Inverters and battery backup</h3>
-            <p className="text-sm text-kith-muted leading-relaxed">Size the inverter for appliances running together and their starting loads. Choose battery capacity for the energy needed during backup, then check battery voltage and inverter compatibility.</p>
-            <Link href="/calculator" className="inline-block underline text-kith-bone">Estimate your solar and battery size</Link>
-          </article>
-          <article className="tech-panel p-6 space-y-3">
-            <h3 className="text-lg font-bold text-kith-bone">Installation and quotations</h3>
-            <p className="text-sm text-kith-muted leading-relaxed">A complete quotation should cover equipment, mounting, cables, electrical protection and installation. Share your appliance list and location so a site assessment can confirm the design and total cost.</p>
-            <Link href="/services" className="inline-block underline text-kith-bone">Explore solar installation services</Link>
-          </article>
+      {/* Calculator, over the banner photos set in the admin panel */}
+      <section aria-labelledby="calculator-heading" className="relative isolate overflow-hidden bg-[#1a0606] text-white">
+        <BannerBackdrop />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1a0606] via-[#1a0606]/85 to-[#1a0606]/40 md:bg-gradient-to-r" aria-hidden="true" />
+        <div className={`${WRAP} relative py-24 sm:py-36`}>
+          <h2 id="calculator-heading" className="font-display max-w-2xl text-3xl leading-tight sm:text-5xl">
+            Find the right system for your home
+          </h2>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
+            Pick your appliances, such as a refrigerator, pump, TV and lights, or enter your peak load in kilowatts.
+            The calculator estimates your panels, inverter and battery, and you can send the result to us on WhatsApp.
+          </p>
+          <Link
+            href="/calculator"
+            className="mt-8 inline-flex min-h-[52px] items-center gap-2 rounded-md bg-white px-6 text-base font-semibold text-[#4a0a0b] transition-colors hover:bg-[#f7e9e4]"
+          >
+            Calculate my solar system
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
 
-      {/* Capabilities Showcase */}
-      <section className="max-w-[1700px] mx-auto px-4 sm:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="tech-panel p-10 space-y-4 group rounded-sm border border-sara-red/30">
-            <div className="w-12 h-12 bg-sara-red/10 border border-sara-red/30 flex items-center justify-center mb-6 group-hover:bg-sara-red/20 transition-colors shadow-sm">
-              <Sun className="w-6 h-6 text-sara-red dark:text-red-400" />
-            </div>
-            <h2 className="text-lg font-black font-mono text-kith-bone uppercase tracking-widest">
-              Complete Solar Solutions
-            </h2>
-            <p className="text-xs font-mono text-kith-muted leading-relaxed">
-              Tier-1 monocrystalline panels, hybrid pure sine wave inverters, MPPT controllers, and long-life lithium battery storage systems designed for Ethiopian conditions.
-            </p>
-          </div>
-
-          <div className="tech-panel p-10 space-y-4 group rounded-sm border border-sara-red/30">
-            <div className="w-12 h-12 bg-sara-red/10 border border-sara-red/30 flex items-center justify-center mb-6 group-hover:bg-sara-red/20 transition-colors shadow-sm">
-              <ShieldCheck className="w-6 h-6 text-sara-red dark:text-red-400" />
-            </div>
-            <h2 className="text-lg font-black font-mono text-kith-bone uppercase tracking-widest">
-              Verified Technical Specs
-            </h2>
-            <p className="text-xs font-mono text-kith-muted leading-relaxed">
-              Detailed voltage rating, frequency response, wattage output, and dimensional specifications rigorously verified for every single catalog item.
-            </p>
-          </div>
+      <section aria-labelledby="about-heading" className={`${WRAP} grid gap-12 py-16 sm:py-24 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20`}>
+        <div>
+          <h2 id="about-heading" className={SECTION_TITLE}>
+            About Sara Power Solution
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-kith-muted sm:text-lg">
+            Sara Solar is the solar equipment and installation website of Sara Power Solution PLC in Addis Ababa, Ethiopia. We supply high-efficiency monocrystalline solar panels, pure sine wave hybrid inverters, and high-voltage LiFePO4 battery storage systems.
+          </p>
+          <Link
+            href="/about"
+            className="mt-7 inline-flex min-h-[52px] items-center gap-2 rounded-md bg-sara-red px-6 text-base font-semibold text-white transition-colors hover:bg-sara-redLight"
+          >
+            Learn more about us
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
-      </section>
-
-      {/* FR-2 Solar Sizing Calculator Feature Section */}
-      <section className="max-w-[1700px] mx-auto px-4 sm:px-8 relative z-10">
-        <div className="p-8 sm:p-14 tech-panel flex flex-col lg:flex-row lg:items-center justify-between gap-12 relative overflow-hidden rounded-sm border border-sara-red/30">
-          <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-sara-red/10 rounded-full blur-[80px] pointer-events-none"></div>
-
-          <div className="space-y-6 max-w-2xl relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-sara-red/10 text-sara-red dark:text-red-400 text-[10px] font-mono font-bold tracking-superwide uppercase border border-sara-red/30 rounded-sm">
-              <Zap className="w-3.5 h-3.5 animate-pulse" />
-              Automated Sizing Engine
+        <dl className="divide-y divide-kith-border border-y border-kith-border">
+          {STRENGTHS.map((item) => (
+            <div key={item.title} className="grid gap-1 py-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-8">
+              <dt className="font-display text-lg leading-snug text-kith-bone">{item.title}</dt>
+              <dd className="text-base leading-relaxed text-kith-muted">{item.text}</dd>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-black font-mono tracking-widest text-kith-bone uppercase leading-tight">
-              CALCULATE YOUR HOUSEHOLD SOLAR POWER INSTANTLY
-            </h2>
-            <p className="text-xs font-mono text-kith-muted leading-relaxed border-l-2 border-sara-red/50 pl-4">
-              Not sure which inverter or battery capacity you need? Select your household appliances (refrigerator, pump, TV, lights) or input your peak Kilowatts (kW) to get an automated sizing calculation with matching inventory kits.
-            </p>
-            <div className="pt-4 flex flex-wrap items-center gap-4">
-              <Link
-                href="/calculator"
-                className="px-8 py-4 bg-sara-red text-white hover:bg-sara-redLight border border-sara-red/60 text-xs font-mono font-bold tracking-widest uppercase transition-all flex items-center gap-2 rounded-sm shadow-[0_0_20px_rgba(111,15,16,0.35)]"
-              >
-                <Sun className="w-4 h-4" />
-                <span>Calculate my solar system</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 lg:w-[450px] relative z-10">
-            <div className="p-5 bg-kith-subBg/60 border border-sara-red/20 space-y-1.5 hover:border-sara-red/50 transition-colors rounded-sm">
-              <div className="text-[9px] font-mono font-bold text-sara-red dark:text-red-400 tracking-widest uppercase">Input Modes</div>
-              <div className="text-sm font-black font-mono text-kith-bone uppercase">Appliance / kW</div>
-              <div className="text-[10px] font-mono text-kith-muted">Real-time load math</div>
-            </div>
-            <div className="p-5 bg-kith-subBg/60 border border-sara-red/20 space-y-1.5 hover:border-sara-red/50 transition-colors rounded-sm">
-              <div className="text-[9px] font-mono font-bold text-sara-red dark:text-red-400 tracking-widest uppercase">Storage</div>
-              <div className="text-sm font-black font-mono text-kith-bone uppercase">LiFePO4 Sizing</div>
-              <div className="text-[10px] font-mono text-kith-muted">Night backup autonomy</div>
-            </div>
-            <div className="p-5 bg-kith-subBg/60 border border-sara-red/20 space-y-1.5 hover:border-sara-red/50 transition-colors rounded-sm">
-              <div className="text-[9px] font-mono font-bold text-sara-red dark:text-red-400 tracking-widest uppercase">PV Array</div>
-              <div className="text-sm font-black font-mono text-kith-bone uppercase">Tier-1 550W</div>
-              <div className="text-[10px] font-mono text-kith-muted">Ethiopia peak sun hours</div>
-            </div>
-            <div className="p-5 bg-kith-subBg/60 border border-sara-red/20 space-y-1.5 hover:border-sara-red/50 transition-colors rounded-sm">
-              <div className="text-[9px] font-mono font-bold text-sara-red dark:text-red-400 tracking-widest uppercase">Direct Inquiry</div>
-              <div className="text-sm font-black font-mono text-kith-bone uppercase">WhatsApp Output</div>
-              <div className="text-[10px] font-mono text-kith-muted">Your results, ready to send</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* About Us Showcase Section */}
-      <section className="max-w-[1700px] mx-auto px-4 sm:px-8 relative z-10">
-        <div className="tech-panel p-8 sm:p-12 border border-sara-red/30 rounded-sm bg-kith-card space-y-8">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 border-b border-sara-red/25 pb-8">
-            <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-sara-red/10 border border-sara-red/30 text-sara-red dark:text-red-400 text-[10px] font-mono font-bold tracking-superwide uppercase rounded-sm">
-                <Building2 className="w-3.5 h-3.5" />
-                ABOUT SARA POWER SOLUTION // ADDIS ABABA, ETHIOPIA
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-black font-mono tracking-widest text-kith-bone uppercase">
-                ENGINEERING EXCELLENCE & TIER-1 SOLAR SYSTEMS
-              </h2>
-              <p className="text-xs font-mono text-kith-muted leading-relaxed border-l-2 border-sara-red/50 pl-4">
-                Sara Solar is the solar equipment and installation website of Sara Power Solution PLC in Addis Ababa, Ethiopia. We supply high-efficiency monocrystalline solar panels, pure sine wave hybrid inverters, and high-voltage LiFePO4 battery storage systems.
-              </p>
-            </div>
-            <Link
-              href="/about"
-              className="px-6 py-3.5 bg-sara-red text-white hover:bg-sara-redLight border border-sara-red/60 text-xs font-mono font-bold uppercase tracking-widest transition-all flex items-center justify-center gap-2 rounded-sm self-start lg:self-center shadow-md"
-            >
-              <span>LEARN MORE ABOUT US</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
-            <div className="p-6 bg-kith-subBg/60 border border-sara-red/20 space-y-2 rounded-sm hover:border-sara-red/40 transition-colors">
-              <div className="w-10 h-10 bg-sara-red/10 border border-sara-red/30 flex items-center justify-center mb-3">
-                <Award className="w-5 h-5 text-sara-red dark:text-red-400" />
-              </div>
-              <h3 className="text-sm font-bold font-mono text-kith-bone uppercase">Factory Direct Tier-1</h3>
-              <p className="text-xs font-mono text-kith-muted leading-relaxed">
-                Directly partnered with global Tier-1 leaders for genuine, high-efficiency equipment with full manufacturer warranties.
-              </p>
-            </div>
-
-            <div className="p-6 bg-kith-subBg/60 border border-sara-red/20 space-y-2 rounded-sm hover:border-sara-red/40 transition-colors">
-              <div className="w-10 h-10 bg-sara-red/10 border border-sara-red/30 flex items-center justify-center mb-3">
-                <ShieldCheck className="w-5 h-5 text-sara-red dark:text-red-400" />
-              </div>
-              <h3 className="text-sm font-bold font-mono text-kith-bone uppercase">Local 5-Year Warranty</h3>
-              <p className="text-xs font-mono text-kith-muted leading-relaxed">
-                No international shipping delays. Local hardware replacement and technical servicing center in Addis Ababa.
-              </p>
-            </div>
-
-            <div className="p-6 bg-kith-subBg/60 border border-sara-red/20 space-y-2 rounded-sm hover:border-sara-red/40 transition-colors">
-              <div className="w-10 h-10 bg-sara-red/10 border border-sara-red/30 flex items-center justify-center mb-3">
-                <Users className="w-5 h-5 text-sara-red dark:text-red-400" />
-              </div>
-              <h3 className="text-sm font-bold font-mono text-kith-bone uppercase">Turnkey Installation</h3>
-              <p className="text-xs font-mono text-kith-muted leading-relaxed">
-                Site load auditing, certified electrical sizing, structural mounting, and preventative telemetry maintenance.
-              </p>
-            </div>
-          </div>
-        </div>
+          ))}
+        </dl>
       </section>
     </div>
   );

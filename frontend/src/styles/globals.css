@@ -3,17 +3,19 @@
 @tailwind utilities;
 
 @layer base {
-  * {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  }
-  
-  body, p, span, div, a, li, button, input, select, textarea {
-    font-weight: 400;
+  body {
+    font-family: var(--font-archivo), Arial, sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6, .title {
+  h1, h2, h3, h4, h5, h6, .title, .font-display {
     font-weight: 700;
-    font-family: 'Outfit', sans-serif !important;
+    font-stretch: 118%;
+    letter-spacing: -0.015em !important;
+    text-wrap: balance;
+  }
+
+  h1, h2, h3 {
+    text-transform: none !important;
   }
 
   :root, html.dark {
@@ -96,25 +98,7 @@
 @layer base {
   html, body {
     @apply bg-kith-bg text-kith-bone selection:bg-[#6f0f10]/30 selection:text-red-100 antialiased min-h-screen overflow-x-hidden;
-    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
-    background-attachment: fixed;
     transition: background-color 0.25s ease, color 0.25s ease;
-  }
-
-  html.dark body, body {
-    background-image: 
-      radial-gradient(circle at top right, rgba(111, 15, 16, 0.15) 0%, transparent 50%),
-      radial-gradient(circle at bottom left, rgba(143, 20, 22, 0.08) 0%, transparent 50%),
-      linear-gradient(rgba(111, 15, 16, 0.1) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(111, 15, 16, 0.1) 1px, transparent 1px);
-  }
-
-  html.light body {
-    background-image: 
-      radial-gradient(circle at top right, rgba(111, 15, 16, 0.08) 0%, transparent 50%),
-      radial-gradient(circle at bottom left, rgba(143, 20, 22, 0.04) 0%, transparent 50%),
-      linear-gradient(rgba(111, 15, 16, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(111, 15, 16, 0.08) 1px, transparent 1px);
   }
 
   /* Custom Red & White Tech Scrollbar */
@@ -135,14 +119,6 @@
 }
 
 @layer utilities {
-  .tracking-kith {
-    letter-spacing: 0.15em;
-  }
-  
-  .tracking-superwide {
-    letter-spacing: 0.3em;
-  }
-
   /* Glassmorphism Panel with Red Accent */
   .tech-panel {
     @apply bg-kith-card backdrop-blur-md border border-kith-border transition-all duration-300;
@@ -172,6 +148,169 @@
   input[type="number"]::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
+  }
+}
+
+@layer components {
+  /* ===== Homepage hero ===== */
+  .solar-hero {
+    --sky-near: #27609f;
+    --sky-far: #a9cfe8;
+    @apply flex flex-col overflow-hidden;
+    background: linear-gradient(180deg, var(--sky-near) 45%, var(--sky-far) 100%);
+  }
+  html.dark .solar-hero {
+    --sky-near: #101638;
+    --sky-far: #3b335e;
+  }
+  .solar-hero__body {
+    @apply relative mx-auto w-full max-w-[1700px] flex-1 px-4 pt-[84px] sm:px-8 sm:pt-32;
+  }
+  .solar-hero__text {
+    @apply relative z-10;
+  }
+  .solar-hero__stage {
+    @apply relative -mx-3 -mt-1 sm:mx-auto sm:max-w-[720px];
+    aspect-ratio: 4 / 3;
+  }
+  .solar-hero__poster {
+    @apply absolute inset-0 transition-opacity duration-500;
+    background: url('/solar-house-day.webp') center / contain no-repeat;
+  }
+  html.dark .solar-hero__poster {
+    background-image: url('/solar-house-night.webp');
+  }
+  @media (min-width: 1024px) {
+    .solar-hero {
+      min-height: min(100svh, 1000px);
+      background: linear-gradient(100deg, var(--sky-near) 38%, var(--sky-far) 100%);
+    }
+    .solar-hero__body {
+      @apply flex items-center;
+    }
+    .solar-hero__text {
+      width: 39%;
+      @apply pb-16;
+    }
+    .solar-hero__stage {
+      @apply absolute m-0 max-w-none;
+      inset: 88px 0 0 38%;
+      aspect-ratio: auto;
+    }
+  }
+
+  /* A dot on the 3D part, with its catalog name beside it */
+  .solar-hotspot {
+    @apply absolute flex h-11 w-11 items-center justify-center rounded-full;
+    transform: translate(-50%, -50%);
+  }
+  .solar-hotspot::before {
+    content: '';
+    @apply h-3.5 w-3.5 rounded-full border-[3px] border-white bg-sara-red transition-transform;
+    box-shadow: 0 1px 6px rgba(20, 5, 5, 0.5);
+  }
+  .solar-hotspot:hover::before,
+  .solar-hotspot:focus-visible::before {
+    transform: scale(1.35);
+  }
+  .solar-hotspot__label {
+    @apply absolute whitespace-nowrap rounded bg-white px-2 py-1 text-[13px] font-semibold leading-none text-[#4a0a0b] shadow-md sm:px-2.5 sm:py-1.5 sm:text-sm sm:leading-none;
+  }
+  .solar-hotspot--left .solar-hotspot__label {
+    right: 34px;
+  }
+  .solar-hotspot--right .solar-hotspot__label {
+    left: 34px;
+  }
+
+  .solar-slider {
+    @apply relative mt-1 h-11;
+  }
+  .solar-slider::before {
+    content: '';
+    @apply absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 rounded-full;
+    background: linear-gradient(90deg, #26305e, #e08d68 8%, #ffd98a 18%, #ffe9b8 40%, #ffd98a 62%, #ee8450 71%, #5b3d63 80%, #1b2a58);
+  }
+  .solar-slider input {
+    @apply absolute inset-0 m-0 h-full w-full cursor-grab opacity-0 active:cursor-grabbing;
+    appearance: none;
+    touch-action: pan-y;
+  }
+  /* The native handle is invisible but matches the drawn one, so they line up. */
+  .solar-slider input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 40px;
+    height: 40px;
+  }
+  .solar-slider input::-moz-range-thumb {
+    width: 40px;
+    height: 40px;
+  }
+  .solar-slider__thumb {
+    @apply pointer-events-none absolute top-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white text-sara-red shadow-lg;
+    left: calc(20px + (100% - 40px) * var(--progress));
+    transform: translate(-50%, -50%);
+  }
+  .solar-slider:focus-within .solar-slider__thumb {
+    outline: 3px solid #ffd98a;
+    outline-offset: 2px;
+  }
+
+  /* ===== 3D catalog tiles ===== */
+  .tilt {
+    @apply flex;
+    perspective: 1100px;
+  }
+  .tilt__card {
+    @apply flex w-full flex-col overflow-hidden rounded-lg border border-kith-border bg-kith-card text-kith-bone;
+    transform: rotateY(calc(var(--px, 0) * 11deg)) rotateX(calc(var(--py, 0) * -9deg));
+    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+    box-shadow: 0 2px 6px rgba(40, 10, 10, 0.08);
+  }
+  .tilt:hover .tilt__card,
+  .tilt:focus-visible .tilt__card {
+    box-shadow: calc(var(--px, 0) * -30px) calc(22px + var(--py, 0) * -16px) 44px -12px rgba(50, 10, 10, 0.38);
+  }
+  .tilt__photo {
+    @apply relative block flex-1 overflow-hidden bg-kith-subBg;
+  }
+  .tilt__photo img {
+    transform: scale(1.08) translate(calc(var(--px, 0) * -3.5%), calc(var(--py, 0) * -3.5%));
+    transition: transform 0.25s ease-out;
+  }
+  .tilt__label {
+    @apply flex items-center justify-between gap-4 px-5 py-4 transition-colors duration-200;
+  }
+  .tilt:hover .tilt__label,
+  .tilt:focus-visible .tilt__label {
+    @apply bg-sara-red text-white;
+  }
+
+  /* Tiles swing up into place as they scroll in, where the browser supports it */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tilt {
+        animation: tile-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tilt__card,
+    .tilt__photo img {
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+@keyframes tile-rise {
+  from {
+    transform: perspective(1100px) translateY(50px) rotateX(16deg);
+  }
+  to {
+    transform: none;
   }
 }
 
