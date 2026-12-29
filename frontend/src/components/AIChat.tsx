@@ -4,6 +4,8 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { MessageCircle, X, Send, Zap, Bot, User, ArrowRight, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { WHATSAPP_LINK, PRIMARY_PHONE } from '@/lib/constants';
+import { parseLoad } from '@/lib/loadParser';
+import { APPLIANCE_HINTS, buildRecommendation } from '@/lib/assistantReply';
 
 interface Message {
   id: string;
@@ -14,54 +16,8 @@ interface Message {
 
 type Stage = 'greeting' | 'intent' | 'wattage' | 'appliances' | 'summary' | 'free';
 
-const APPLIANCE_HINTS =
-  'e.g. fridge 150W, TV 80W, lights 10x10W, laptop 60W, pump 500W';
-
-function parseWatts(text: string): number | null {
-  const cleaned = text.toLowerCase().replace(/,/g, '');
-  const kwMatch = cleaned.match(/(\d+(?:\.\d+)?)\s*kw/);
-  if (kwMatch) return Math.round(parseFloat(kwMatch[1]) * 1000);
-  const wMatch = cleaned.match(/(\d+(?:\.\d+)?)\s*w(?:att)?s?/);
-  if (wMatch) return Math.round(parseFloat(wMatch[1]));
-  const bare = cleaned.match(/^\s*(\d+(?:\.\d+)?)\s*$/);
-  if (bare) {
-    const n = parseFloat(bare[1]);
-    return n < 50 ? Math.round(n * 1000) : Math.round(n);
-  }
-  return null;
-}
-
-function estimateSystem(watts: number) {
-  const continuous = Math.ceil(watts * 1.25);
-  const inverterKw = Math.max(1, Math.ceil(continuous / 1000));
-  const nightHours = 10;
-  const batteryKwh = Math.ceil((watts * nightHours) / 1000 * 1.2 * 10) / 10;
-  const peakSunHours = 5;
-  const arrayKw = Math.ceil(((watts * 24) / 1000 / peakSunHours) * 1.3 * 10) / 10;
-  return { continuous, inverterKw, batteryKwh, arrayKw };
-}
-
-function buildRecommendation(watts: number, intent: string): string {
-  const { continuous, inverterKw, batteryKwh, arrayKw } = estimateSystem(watts);
-  const intentNote =
-    intent.includes('business') || intent.includes('commercial')
-      ? 'For a commercial setup we usually add extra headroom and recommend a site visit.'
-      : intent.includes('home') || intent.includes('house')
-        ? 'This is a solid starting point for a typical household.'
-        : 'These numbers are planning estimates — a site check will refine them.';
-
-  return [
-    `Based on ~${watts}W continuous load:`,
-    ``,
-    `• Recommended inverter: **${inverterKw} kW** pure sine / hybrid (covers ~${continuous}W with surge margin)`,
-    `• Battery storage: **~${batteryKwh} kWh** LiFePO4 for ~10h night backup`,
-    `• Solar array: **~${arrayKw} kW** panels (Ethiopia peak sun hours)`,
-    ``,
-    intentNote,
-    ``,
-    `You can refine this in our full calculator or chat with an engineer on WhatsApp.`,
-  ].join('\n');
-}
+/** Loads above this need an engineer rather than a quick estimate. */
+const MAX_CHAT_WATTS = 100_000;
 
 const INITIAL_MESSAGES: Message[] = [
   {
@@ -98,7 +54,12 @@ export const AIChat: React.FC = () => {
 
   useEffect(() => {
     if (isOpen && listRef.current) {
-      listRef.current.scrollTop = listRef.current.scrollHeight;
+      // Show a long reply from its first line; short ones still land at the bottom.
+      const list = listRef.current;
+      const last = list.lastElementChild;
+      if (last) {
+        list.scrollTop += last.getBoundingClientRect().top - list.getBoundingClientRect().top - 12;
+      }
     }
   }, [messages, isOpen, isTyping]);
 
@@ -134,6 +95,34 @@ export const AIChat: React.FC = () => {
 
     const lower = trimmed.toLowerCase();
 
+    // A load can be typed at any point. Outside the sizing step, one appliance mentioned
+    // without a wattage ("do you sell pumps?") is not treated as a sizing request.
+    const load = parseLoad(trimmed);
+    const isSizingStep = stage === 'wattage' || stage === 'appliances';
+    if (
+      load &&
+      (isSizingStep ||
+        load.kind === 'total' ||
+        load.items.length > 1 ||
+        !load.items[0].isTypicalWattage)
+    ) {
+      setStage('summary');
+      if (load.totalWatts > MAX_CHAT_WATTS) {
+        pushAssistant(
+          `That comes to ${(load.totalWatts / 1000).toLocaleString('en-US')} kW, which is more than I can estimate here. Our engineers can size it with you on WhatsApp at ${PRIMARY_PHONE}.`,
+          ['Open WhatsApp', 'Size again', 'Start over']
+        );
+        return;
+      }
+      pushAssistant(buildRecommendation(load, intent), [
+        'Open full calculator',
+        'Browse matching gear',
+        'Chat on WhatsApp',
+        'Start over',
+      ]);
+      return;
+    }
+
     if (stage === 'greeting' || stage === 'intent') {
       setIntent(lower);
       setStage('wattage');
@@ -149,7 +138,7 @@ export const AIChat: React.FC = () => {
         );
       } else {
         pushAssistant(
-          "Got it. What's your approximate continuous load in watts (or kW)? You can also list appliances and I'll estimate.",
+          "Got it. List the appliances you want to power, or give their total in watts or kW.",
           ['I know my watts', 'Help me list appliances', 'Not sure yet']
         );
       }
@@ -164,43 +153,35 @@ export const AIChat: React.FC = () => {
         );
         return;
       }
-      if (lower.includes('appliance') || lower.includes('list') || lower.includes('help me')) {
+      if (
+        lower.includes('appliance') ||
+        lower.includes('list') ||
+        lower.includes('help me') ||
+        lower.includes('size my system')
+      ) {
         setStage('appliances');
         pushAssistant(
           `List your main loads with approximate watts. ${APPLIANCE_HINTS}. Or give a total in watts/kW.`
         );
         return;
       }
-      if (lower.includes('not sure') || lower.includes("don't know")) {
+      if (lower.includes('engineer')) {
+        setStage('summary');
         pushAssistant(
-          'No problem. A typical small home is 800–1500W continuous; a larger home or small shop 2–5kW. Pick a range or type a number.',
-          ['~1 kW home', '~2–3 kW', '~5 kW+', 'Talk to an engineer']
+          `You can reach our team on WhatsApp at ${PRIMARY_PHONE}. Share your load estimate and location for a faster quote.`,
+          ['Open WhatsApp', 'Size again', 'Browse catalog']
         );
         return;
       }
-
-      let w = parseWatts(trimmed);
-      if (w === null) {
-        const matches = [...trimmed.matchAll(/(\d+)\s*[x×]?\s*(\d+)\s*w/gi)];
-        if (matches.length) {
-          w = matches.reduce((sum, m) => sum + parseInt(m[1], 10) * parseInt(m[2], 10), 0);
-        } else {
-          const single = [...trimmed.matchAll(/(\d+)\s*w/gi)];
-          if (single.length) {
-            w = single.reduce((sum, m) => sum + parseInt(m[1], 10), 0);
-          }
-        }
+      if (lower.includes('i know my watt')) {
+        pushAssistant('Type the total, for example "1500W" or "2.5 kW".');
+        return;
       }
-
-      if (w && w > 50) {
-        setStage('summary');
-        const rec = buildRecommendation(w, intent);
-        pushAssistant(rec, [
-          'Open full calculator',
-          'Browse matching gear',
-          'Chat on WhatsApp',
-          'Start over',
-        ]);
+      if (lower.includes('not sure') || lower.includes("don't know")) {
+        pushAssistant(
+          'No problem. A typical small home needs 800–1500W; a larger home or small shop 2–5kW. Pick a range or type a number.',
+          ['~1 kW home', '~2–3 kW', '~5 kW+', 'Talk to an engineer']
+        );
         return;
       }
 
@@ -240,10 +221,11 @@ export const AIChat: React.FC = () => {
         return;
       }
 
-      const maybeW = parseWatts(trimmed);
-      if (maybeW && maybeW > 50) {
-        const rec = buildRecommendation(maybeW, intent || 'general');
-        pushAssistant(rec, ['Open full calculator', 'Browse catalog', 'WhatsApp', 'Start over']);
+      if (lower.includes('size')) {
+        setStage('appliances');
+        pushAssistant(
+          `List your main loads with approximate watts. ${APPLIANCE_HINTS}. Or give a total in watts/kW.`
+        );
         return;
       }
 

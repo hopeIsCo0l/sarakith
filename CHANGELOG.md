@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- **AI Assistant sizing** — the assistant now counts every appliance and quantity in a typed list (its own example is 890 W, previously sized as 150 W), shows the breakdown, and uses the same sizing engine as the calculator page.
+- **Desktop menu overlap** — menu links no longer run underneath the centred logo; screens narrower than 1280px use the menu button.
+
+### Changed
+- **Calculator back in the menu** — it sits next to the catalog, with the AI Assistant on the right.
+
+---
+
 ## [1.7.0] - 2026-10-21
 
 ### Added

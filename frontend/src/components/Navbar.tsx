@@ -48,18 +48,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchToggle }) => {
     href: string;
     highlight?: boolean;
     openChat?: boolean;
+    /** Leave out of the desktop bar until there is room beside the centred logo. */
+    wideOnly?: boolean;
   }
 
   const leftNavLinks: NavLinkItem[] = [
     { label: 'Equipment Catalog', href: '/catalog' },
-    { label: 'AI Assistant', href: '#ai-assistant', highlight: true, openChat: true },
+    { label: 'Calculator', href: '/calculator', highlight: true },
     { label: 'Solar Services', href: '/services' },
-    { label: 'Featured Products', href: '/#featured' },
+    { label: 'Featured Products', href: '/#featured', wideOnly: true },
     { label: 'About Us', href: '/about' },
   ];
 
   const rightNavLinks: NavLinkItem[] = [
-
+    { label: 'AI Assistant', href: '#ai-assistant', highlight: true, openChat: true },
   ];
 
   const allMobileNavLinks: NavLinkItem[] = [...leftNavLinks, ...rightNavLinks];
@@ -71,7 +73,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchToggle }) => {
   };
 
   const linkClassName = (link: NavLinkItem, isActive: boolean) =>
-    `px-2 lg:px-2.5 py-2 text-xs font-mono font-bold tracking-wider uppercase transition-all rounded-sm border flex items-center gap-1.5 ${
+    `px-1.5 min-[1400px]:px-2.5 py-2 text-xs font-mono font-bold tracking-wider uppercase whitespace-nowrap transition-all rounded-sm border items-center gap-1.5 ${
+      link.wideOnly ? 'hidden min-[1700px]:flex' : 'flex'
+    } ${
       isActive
         ? 'text-sara-red dark:text-red-400 bg-sara-red/10 border-sara-red/40 shadow-sm'
         : link.highlight
@@ -82,6 +86,32 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchToggle }) => {
               ? 'text-slate-700 hover:text-sara-red hover:bg-slate-100 border-transparent dark:text-slate-300 dark:hover:text-red-400 dark:hover:bg-sara-red/10'
               : 'text-slate-800 dark:text-kith-bone hover:text-sara-red dark:hover:text-red-400 hover:bg-sara-red/5 border-transparent'
     }`;
+
+  const renderDesktopLink = (link: NavLinkItem) => {
+    if (link.openChat) {
+      return (
+        <button
+          key={link.label}
+          type="button"
+          onClick={openAIChat}
+          className={linkClassName(link, false)}
+        >
+          <Bot className="w-3.5 h-3.5 animate-pulse text-amber-500" />
+          <span>{link.label}</span>
+        </button>
+      );
+    }
+    return (
+      <Link
+        key={link.href}
+        href={link.href}
+        className={linkClassName(link, pathname === link.href)}
+      >
+        {link.highlight && <Zap className="w-3.5 h-3.5 animate-pulse text-amber-500" />}
+        <span>{link.label}</span>
+      </Link>
+    );
+  };
 
   return (
     <header
@@ -96,7 +126,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchToggle }) => {
       <div className="w-full px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between relative">
 
         {/* Mobile Left: Hamburger Button */}
-        <div className="flex md:hidden items-center">
+        <div className="flex xl:hidden items-center">
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="p-3 min-w-[48px] min-h-[48px] flex items-center justify-center text-slate-800 dark:text-red-400 hover:text-sara-red transition-colors"
@@ -107,33 +137,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchToggle }) => {
         </div>
 
         {/* Desktop Left Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1 flex-1 justify-start">
-          {leftNavLinks.map((link) => {
-            const isActive = !link.openChat && pathname === link.href;
-            if (link.openChat) {
-              return (
-                <button
-                  key={link.label}
-                  type="button"
-                  onClick={openAIChat}
-                  className={linkClassName(link, false)}
-                >
-                  <Bot className="w-3.5 h-3.5 animate-pulse text-amber-500" />
-                  <span>{link.label}</span>
-                </button>
-              );
-            }
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={linkClassName(link, isActive)}
-              >
-                {link.highlight && <Zap className="w-3.5 h-3.5 animate-pulse text-amber-500" />}
-                <span>{link.label}</span>
-              </Link>
-            );
-          })}
+        <nav className="hidden xl:flex items-center gap-1 flex-1 justify-start">
+          {leftNavLinks.map(renderDesktopLink)}
         </nav>
 
         {/* Center: Brand Logo & Title */}
@@ -165,24 +170,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchToggle }) => {
 
         {/* Desktop Right Navigation & Actions */}
         <div className="flex items-center justify-end flex-1 gap-2 sm:gap-4">
-          <nav className="hidden lg:flex items-center gap-1">
-            {rightNavLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`px-3.5 py-2 text-xs font-mono font-bold tracking-widest uppercase transition-all rounded-sm border flex items-center gap-1.5 ${isActive
-                    ? 'text-sara-red dark:text-red-400 bg-sara-red/10 border-sara-red/40 shadow-sm'
-                    : isScrolled
-                      ? 'text-slate-700 hover:text-sara-red hover:bg-slate-100 border-transparent dark:text-slate-300 dark:hover:text-red-400 dark:hover:bg-sara-red/10'
-                      : 'text-slate-800 dark:text-kith-bone hover:text-sara-red dark:hover:text-red-400 hover:bg-sara-red/5 border-transparent'
-                    }`}
-                >
-                  <span>{link.label}</span>
-                </Link>
-              );
-            })}
+          <nav className="hidden xl:flex items-center gap-1">
+            {rightNavLinks.map(renderDesktopLink)}
           </nav>
 
           {onSearchToggle && (
@@ -220,7 +209,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchToggle }) => {
 
       {/* Mobile Drawer Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-sara-red/30 bg-white/95 dark:bg-black/95 backdrop-blur-xl p-6 flex flex-col gap-3 shadow-2xl absolute w-full left-0 animate-in slide-in-from-top-2 duration-200">
+        <div className="xl:hidden border-t border-sara-red/30 bg-white/95 dark:bg-black/95 backdrop-blur-xl p-6 flex flex-col gap-3 shadow-2xl absolute w-full left-0 animate-in slide-in-from-top-2 duration-200">
           <div className="flex items-center justify-between pb-2 border-b border-sara-red/20">
             <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500 dark:text-kith-muted">
               THEME SELECTION
