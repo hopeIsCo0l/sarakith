@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Phone, ArrowLeft, ShieldCheck, Truck, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Product } from '@/lib/types';
+import { displayName } from '@/lib/displayName';
 import { ProductCard } from '@/components/ProductCard';
 import { PRIMARY_PHONE } from '@/lib/constants';
 import { productQuoteLink } from '@/lib/whatsapp';
@@ -45,7 +46,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           <div className="relative aspect-square w-full max-w-[600px] mx-auto bg-kith-subBg border border-kith-border overflow-hidden group">
             <Image
               src={activeImage}
-              alt={product.name}
+              alt={displayName(product.name)}
               fill
               priority
               className="object-contain object-center p-4"
@@ -68,7 +69,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 </button>
               </>
             )}
-            <div className="absolute bottom-4 left-4 px-2.5 py-1 bg-kith-card/90 text-kith-bone text-[10px] font-mono tracking-widest uppercase border border-kith-border shadow-sm">
+            <div className="absolute bottom-4 left-4 px-2.5 py-1 bg-kith-card/90 text-kith-bone text-xs font-mono tracking-widest uppercase border border-kith-border shadow-sm">
               IMAGE {selectedImgIndex + 1} OF {product.images.length || 1}
             </div>
           </div>
@@ -87,7 +88,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                       : 'border-kith-border opacity-50 hover:opacity-100'
                   }`}
                 >
-                  <Image src={img.url} alt={`${product.name} thumbnail ${idx + 1}`} fill className="object-cover" />
+                  <Image src={img.url} alt={`${displayName(product.name)} thumbnail ${idx + 1}`} fill className="object-cover" />
                 </button>
               ))}
             </div>
@@ -104,7 +105,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-kith-bone uppercase leading-tight">
-              {product.name}
+              {displayName(product.name)}
             </h1>
 
             <div className="flex items-baseline gap-4 pt-2">
@@ -113,7 +114,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 Price on request
               </span>
 
-              <span className="px-2.5 py-1 text-[10px] font-mono tracking-widest uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">
+              <span className="px-2.5 py-1 text-xs font-mono tracking-widest uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">
                 {product.stock_status.replace('_', ' ')}
               </span>
             </div>
@@ -121,7 +122,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
           {/* Description */}
           <div className="space-y-2">
-            <h2 className="text-[10px] font-mono tracking-superwide uppercase text-kith-muted">
+            <h2 className="text-xs font-mono tracking-superwide uppercase text-kith-muted">
               OVERVIEW
             </h2>
             <p className="text-xs font-mono text-kith-bone leading-relaxed">
@@ -132,7 +133,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           {/* Equipment Technical Specs */}
           {product.details && Object.keys(product.details).length > 0 && (
             <div className="space-y-3 border-t border-kith-border pt-6">
-              <h2 className="text-[10px] font-mono tracking-superwide uppercase text-sara-red dark:text-red-400 font-bold">
+              <h2 className="text-xs font-mono tracking-superwide uppercase text-sara-red dark:text-red-400 font-bold">
                 Technical specifications
               </h2>
               <div className="divide-y divide-kith-border/60 text-xs font-mono">
@@ -163,7 +164,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             </a>
 
             {/* Service & Delivery Badges */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] font-mono text-kith-darkMuted pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono text-kith-darkMuted pt-2">
               <div className="flex items-center gap-2 border border-kith-border/60 p-2.5 bg-kith-subBg/40">
                 <ShieldCheck className="w-4 h-4 text-emerald-500 flex-shrink-0" />
                 <span className="truncate uppercase">

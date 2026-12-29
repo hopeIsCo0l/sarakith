@@ -778,7 +778,7 @@ Inquiries: ${PRIMARY_PHONE} (WhatsApp)`;
           </div>
           <h2 className="text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-kith-bone flex items-center gap-3">
             <Sun className="w-6 h-6 text-amber-500" />
-            HOUSEHOLD SOLAR POWER SIZING CALCULATOR
+            Household solar power sizing calculator
           </h2>
           <p className="text-xs font-mono text-kith-muted max-w-2xl">
             Select your household appliances or enter direct Kilowatt (kW) power requirements to calculate inverter capacity, LiFePO4 battery storage, solar panels, and estimated costs.
@@ -1377,7 +1377,7 @@ Inquiries: ${PRIMARY_PHONE} (WhatsApp)`;
               RECOMMENDATION ENGINE RESULTS
             </div>
             <h3 className="text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-kith-bone">
-              MATCHED SOLAR SYSTEM PACKAGES & KITS
+              Matched solar system packages & kits
             </h3>
           </div>
           <p className="text-xs font-mono text-kith-muted">

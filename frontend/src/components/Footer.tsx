@@ -100,7 +100,7 @@ export const Footer: React.FC = () => {
                   Sara
                 </span>
               </div>
-              <span className="text-[10px] sm:text-xs font-mono tracking-widest text-sara-red dark:text-red-400 uppercase font-bold mt-1 text-left w-full">
+              <span className="text-xs sm:text-xs font-mono tracking-widest text-sara-red dark:text-red-400 uppercase font-bold mt-1 text-left w-full">
                 Power Solutions PLC
               </span>
             </div>
@@ -118,7 +118,7 @@ export const Footer: React.FC = () => {
 
             {/* Admin-Managed Social Platforms */}
             <div className="pt-2 space-y-2">
-              <div className="text-[10px] font-mono uppercase tracking-widest text-sara-red dark:text-red-400 font-bold">
+              <div className="text-xs font-mono uppercase tracking-widest text-sara-red dark:text-red-400 font-bold">
                 Follow us
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -171,7 +171,7 @@ export const Footer: React.FC = () => {
 
             {/* Display mode toggle in footer */}
             <div className="pt-2">
-              <div className="text-[10px] font-mono uppercase tracking-widest text-kith-muted mb-2">Display Theme</div>
+              <div className="text-xs font-mono uppercase tracking-widest text-kith-muted mb-2">Display Theme</div>
               <ThemeToggle variant="segmented" />
             </div>
           </div>
@@ -224,7 +224,7 @@ export const Footer: React.FC = () => {
                   {officialEmail}
                 </a>
               </div>
-              <div className="pt-2 text-[10px] text-kith-darkMuted border-t border-sara-red/10">
+              <div className="pt-2 text-xs text-kith-darkMuted border-t border-sara-red/10">
                 {businessHours}
               </div>
             </div>
@@ -232,7 +232,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-16 pt-8 border-t border-sara-red/20 flex flex-col lg:flex-row flex-wrap items-center justify-between gap-4 text-[11px] font-mono text-kith-darkMuted">
+        <div className="mt-16 pt-8 border-t border-sara-red/20 flex flex-col lg:flex-row flex-wrap items-center justify-between gap-4 text-xs font-mono text-kith-darkMuted">
           <div>
             © {new Date().getFullYear()} {companyName}. All engineering telemetry rights reserved.
           </div>

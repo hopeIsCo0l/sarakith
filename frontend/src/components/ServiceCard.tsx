@@ -21,7 +21,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
       {/* Top Meta & Title */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 border-b border-sara-red/20 pb-6 relative z-10">
         <div className="space-y-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-sara-red/10 border border-sara-red/30 text-sara-red dark:text-red-400 text-[9px] font-mono font-bold tracking-superwide uppercase">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-sara-red/10 border border-sara-red/30 text-sara-red dark:text-red-400 text-xs font-mono font-bold tracking-superwide uppercase">
             <Terminal className="w-3 h-3" />
             Service {index + 1}
           </span>
@@ -29,7 +29,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
             {service.title}
           </h3>
           {service.subtitle && (
-            <p className="text-[11px] font-mono font-medium text-sara-red dark:text-red-300 max-w-2xl leading-relaxed tracking-widest">
+            <p className="text-xs font-mono font-medium text-sara-red dark:text-red-300 max-w-2xl leading-relaxed tracking-widest">
               {service.subtitle}
             </p>
           )}
@@ -37,7 +37,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
 
         {service.price_range && (
           <div className="flex sm:flex-col items-baseline sm:items-end justify-between sm:justify-start gap-1">
-            <span className="text-[10px] font-mono font-bold text-sara-red dark:text-red-400 uppercase tracking-superwide flex items-center gap-1.5 bg-sara-red/10 border border-sara-red/30 px-3 py-1">
+            <span className="text-xs font-mono font-bold text-sara-red dark:text-red-400 uppercase tracking-superwide flex items-center gap-1.5 bg-sara-red/10 border border-sara-red/30 px-3 py-1">
               <Phone className="w-3.5 h-3.5" />
               Quote on request
             </span>
@@ -54,7 +54,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
       <div className="border border-sara-red/20 bg-kith-subBg/60 p-5 space-y-4 relative z-10">
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="w-full flex items-center justify-between text-[10px] font-mono font-bold tracking-superwide text-sara-red dark:text-red-400 uppercase hover:text-sara-redLight transition-colors"
+          className="w-full flex items-center justify-between text-xs font-mono font-bold tracking-superwide text-sara-red dark:text-red-400 uppercase hover:text-sara-redLight transition-colors"
         >
           <span className="flex items-center gap-2">
             What is included ({service.specifications.length})
@@ -80,14 +80,14 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
 
       {/* Footer Inquiry CTA */}
       <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
-        <span className="text-[9px] font-mono font-bold text-kith-muted uppercase tracking-superwide">
+        <span className="text-xs font-mono font-bold text-kith-muted uppercase tracking-superwide">
           Tell us about your site and we will advise you
         </span>
         <a
           href={serviceEnquiryLink(service)}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full sm:w-auto px-8 py-3 bg-sara-red text-white hover:bg-sara-redLight border border-sara-red/60 text-[10px] tracking-superwide font-mono uppercase font-bold flex items-center justify-center gap-2 transition-all shadow-[0_0_15px_rgba(111,15,16,0.25)] hover:shadow-[0_0_20px_rgba(111,15,16,0.45)]"
+          className="w-full sm:w-auto px-8 py-3 bg-sara-red text-white hover:bg-sara-redLight border border-sara-red/60 text-xs tracking-superwide font-mono uppercase font-bold flex items-center justify-center gap-2 transition-all shadow-[0_0_15px_rgba(111,15,16,0.25)] hover:shadow-[0_0_20px_rgba(111,15,16,0.45)]"
         >
           <Zap className="w-3.5 h-3.5" />
           Ask on WhatsApp

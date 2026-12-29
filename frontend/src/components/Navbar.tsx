@@ -161,7 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchToggle }) => {
                 }`}>
                 SARA
               </span>
-              <span className={`text-[9px] sm:text-[11px] tracking-widest uppercase font-bold leading-none ${isHomeAtTop ? 'text-[#6a1f20] dark:text-white/80' : 'text-[#6a1f20] dark:text-red-400'}`}>
+              <span className={`text-xs sm:text-xs tracking-widest uppercase font-bold leading-none ${isHomeAtTop ? 'text-[#6a1f20] dark:text-white/80' : 'text-[#6a1f20] dark:text-red-400'}`}>
                 POWER SOLUTIONS PLC
               </span>
             </div>
@@ -209,7 +209,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onSearchToggle }) => {
       {isMobileMenuOpen && (
         <div className="xl:hidden border-t border-sara-red/30 bg-white/95 dark:bg-black/95 backdrop-blur-xl p-6 flex flex-col gap-3 shadow-2xl absolute w-full left-0 animate-in slide-in-from-top-2 duration-200">
           <div className="flex items-center justify-between pb-2 border-b border-sara-red/20">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500 dark:text-kith-muted">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-slate-500 dark:text-kith-muted">
               THEME SELECTION
             </span>
             <ThemeToggle variant="segmented" />

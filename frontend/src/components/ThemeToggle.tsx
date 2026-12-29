@@ -40,7 +40,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ variant = 'dropdown', 
               key={opt.value}
               onClick={() => setTheme(opt.value)}
               aria-label={`Switch to ${opt.label} theme`}
-              className={`flex items-center justify-center gap-1.5 px-3 py-2 text-[10px] font-mono uppercase tracking-widest transition-all rounded-sm min-h-[36px] ${
+              className={`flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-mono uppercase tracking-widest transition-all rounded-sm min-h-[36px] ${
                 isActive
                   ? 'bg-sara-red text-white font-bold shadow-sm'
                   : 'text-kith-muted hover:text-sara-red dark:hover:text-red-400'
@@ -69,7 +69,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ variant = 'dropdown', 
         ) : (
           <Sun className="w-3.5 h-3.5 text-amber-500" />
         )}
-        <span className="text-[11px] hidden sm:inline">
+        <span className="text-xs hidden sm:inline">
           {theme === 'system' ? 'System' : theme === 'dark' ? 'Dark' : 'Light'}
         </span>
         <ChevronDown className={`w-3 h-3 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
@@ -77,7 +77,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ variant = 'dropdown', 
 
       {isOpen && (
         <div className="absolute right-0 mt-2 w-36 bg-kith-card border border-sara-red/40 shadow-2xl backdrop-blur-md z-50 py-1 rounded-sm animate-in fade-in zoom-in-95 duration-100">
-          <div className="px-3 py-1 text-[9px] font-mono uppercase tracking-wider text-kith-muted border-b border-sara-red/20 mb-1">
+          <div className="px-3 py-1 text-xs font-mono uppercase tracking-wider text-kith-muted border-b border-sara-red/20 mb-1">
             Display Mode
           </div>
           {options.map((opt) => {

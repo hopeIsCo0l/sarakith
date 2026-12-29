@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Search, Filter, RotateCcw, ChevronDown, ChevronRight } from 'lucide-react';
 import { Category, FilterState } from '@/lib/types';
+import { displayName } from '@/lib/displayName';
 
 interface FilterSidebarProps {
   categories: Category[];
@@ -45,7 +46,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
         </h3>
         <button
           onClick={onReset}
-          className="text-[10px] font-mono text-kith-muted hover:text-kith-bone flex items-center gap-1 uppercase"
+          className="text-xs font-mono text-kith-muted hover:text-kith-bone flex items-center gap-1 uppercase"
           title="Reset Filters"
         >
           <RotateCcw className="w-3 h-3" /> RESET
@@ -54,7 +55,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
 
       {/* Search Input */}
       <div className="space-y-1.5">
-        <label className="text-[10px] font-mono uppercase tracking-widest text-kith-muted">
+        <label className="text-xs font-mono uppercase tracking-widest text-kith-muted">
           SEARCH PRODUCTS
         </label>
         <div className="relative">
@@ -71,7 +72,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
 
       {/* Categories */}
       <div className="space-y-2">
-        <label className="text-[10px] font-mono uppercase tracking-widest text-kith-muted">
+        <label className="text-xs font-mono uppercase tracking-widest text-kith-muted">
           CATEGORY
         </label>
         <div className="flex flex-col gap-1.5">
@@ -94,8 +95,8 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                         : 'bg-kith-subBg text-kith-muted border-kith-border hover:text-kith-bone hover:border-kith-borderLight'
                     }`}
                   >
-                    <span>{parent.name}</span>
-                    {isParentSelected && <span className="text-[10px]">●</span>}
+                    <span>{displayName(parent.name)}</span>
+                    {isParentSelected && <span className="text-xs">●</span>}
                   </button>
                   
                   {children.length > 0 && (
@@ -117,17 +118,17 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                         <button
                           key={child.id}
                           onClick={() => onFilterChange({ categorySlug: child.slug })}
-                          className={`w-full text-left py-1.5 px-3 text-[11px] font-mono uppercase tracking-wider transition-colors flex items-center justify-between border ${
+                          className={`w-full text-left py-1.5 px-3 text-xs font-mono uppercase tracking-wider transition-colors flex items-center justify-between border ${
                             isSelected
                               ? 'bg-kith-btnPrimaryBg text-kith-btnPrimaryText font-bold border-kith-btnPrimaryBg shadow-sm'
                               : 'bg-kith-subBg text-kith-muted border-kith-border hover:text-kith-bone hover:border-kith-borderLight'
                           }`}
                         >
                           <span className="flex items-center gap-1.5">
-                            <span className="text-kith-darkMuted opacity-50 text-[10px]">↳</span>
-                            {child.name}
+                            <span className="text-kith-darkMuted opacity-50 text-xs">↳</span>
+                            {displayName(child.name)}
                           </span>
-                          {isSelected && <span className="text-[10px]">●</span>}
+                          {isSelected && <span className="text-xs">●</span>}
                         </button>
                       );
                     })}
@@ -141,7 +142,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
 
       {/* Sort By */}
       <div className="space-y-1.5 border-t border-kith-border pt-4">
-        <label className="text-[10px] font-mono uppercase tracking-widest text-kith-muted">
+        <label className="text-xs font-mono uppercase tracking-widest text-kith-muted">
           SORT BY
         </label>
         <select
@@ -156,7 +157,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
 
       {/* Stock Status Filter */}
       <div className="space-y-1.5 border-t border-kith-border pt-4">
-        <label className="text-[10px] font-mono uppercase tracking-widest text-kith-muted">
+        <label className="text-xs font-mono uppercase tracking-widest text-kith-muted">
           AVAILABILITY
         </label>
         <select

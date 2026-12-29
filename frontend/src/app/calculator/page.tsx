@@ -65,7 +65,7 @@ export default async function SolarCalculatorPage() {
 
       {/* Top Breadcrumb & Page Banner */}
       <div className="border-b border-kith-border pb-6 space-y-2 print:hidden">
-        <div className="flex items-center gap-2 text-[10px] font-mono tracking-superwide text-kith-muted uppercase">
+        <div className="flex items-center gap-2 text-xs font-mono tracking-superwide text-kith-muted uppercase">
           <Link href="/" className="hover:text-kith-bone transition-colors">
             HOME
           </Link>
@@ -73,7 +73,7 @@ export default async function SolarCalculatorPage() {
           <span className="text-amber-500 font-bold">FR-2 SOLAR CALCULATOR</span>
         </div>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight uppercase text-kith-bone">
-          HOUSEHOLD SOLAR POWER & INVERTER SIZING CALCULATOR
+          Household solar power & inverter sizing calculator
         </h1>
         <p className="text-xs sm:text-sm font-mono text-kith-muted max-w-3xl leading-relaxed">
           Estimate the size of your solar energy system for homes, villas, commercial buildings, and off-grid facilities in Ethiopia. Estimate Kilowatt (kW) inverter capacity, Lithium (LiFePO4) storage, and solar panel arrays with real-time equipment matching.
@@ -98,7 +98,7 @@ export default async function SolarCalculatorPage() {
       <section className="space-y-6 pt-8 border-t border-kith-border print:hidden">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <div className="text-[10px] font-mono tracking-superwide text-kith-muted uppercase">
+            <div className="text-xs font-mono tracking-superwide text-kith-muted uppercase">
               IN STOCK IN ADDIS ABABA
             </div>
             <h2 className="text-2xl font-bold uppercase tracking-tight text-kith-bone">
@@ -120,7 +120,7 @@ export default async function SolarCalculatorPage() {
       {/* Turnkey Engineering Callout */}
       <section className="p-8 bg-kith-subBg border border-kith-border flex flex-col md:flex-row md:items-center justify-between gap-6 print:hidden">
         <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-400 uppercase tracking-widest">
+          <div className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 uppercase tracking-widest">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>FULL TURNKEY ENGINEERING & COMMISSIONING</span>
           </div>

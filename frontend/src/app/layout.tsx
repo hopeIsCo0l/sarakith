@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Archivo } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import '@/styles/globals.css';
 import { Navbar } from '@/components/Navbar';
@@ -15,6 +16,14 @@ import {
 import { SITE_URL, JsonLd, localBusinessJsonLd } from '@/lib/server/seo';
 import { getServerSiteSettings } from '@/lib/server/data';
 import { SiteSetting } from '@/lib/types';
+
+// One variable family: normal width for text, expanded width for headings.
+const archivo = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  display: 'swap',
+  variable: '--font-archivo',
+});
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
@@ -58,18 +67,8 @@ export default async function RootLayout({
   const siteSettings = await getServerSiteSettings();
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
-          rel="stylesheet"
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `

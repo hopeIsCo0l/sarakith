@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { X, Phone, ShieldCheck, Tag, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Product } from '@/lib/types';
+import { displayName } from '@/lib/displayName';
 import { PRIMARY_PHONE } from '@/lib/constants';
 import { productQuoteLink } from '@/lib/whatsapp';
 
@@ -40,7 +41,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
           <div className="relative aspect-square w-full max-w-[500px] mx-auto flex items-center justify-center group">
             <Image
               src={activeImage}
-              alt={product.name}
+              alt={displayName(product.name)}
               fill
               className="object-contain p-4"
             />
@@ -62,7 +63,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
                 </button>
               </>
             )}
-            <div className="absolute bottom-3 left-3 px-2 py-0.5 bg-kith-card/90 text-kith-bone text-[10px] font-mono tracking-widest uppercase border border-kith-border">
+            <div className="absolute bottom-3 left-3 px-2 py-0.5 bg-kith-card/90 text-kith-bone text-xs font-mono tracking-widest uppercase border border-kith-border">
               IMAGE {selectedImgIndex + 1} OF {product.images.length || 1}
             </div>
           </div>
@@ -96,14 +97,14 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
                 {product.sku && <span>SKU: {product.sku}</span>}
               </div>
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-kith-bone uppercase">
-                {product.name}
+                {displayName(product.name)}
               </h2>
               <div className="pt-1 flex items-center gap-3">
                 <span className="text-sm font-bold text-gray-500 uppercase tracking-widest flex items-center gap-1.5">
                   <Phone className="w-4 h-4 text-emerald-500" />
                   Price on request
                 </span>
-                <span className="px-2 py-0.5 text-[9px] font-mono tracking-widest uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">
+                <span className="px-2 py-0.5 text-xs font-mono tracking-widest uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">
                   {product.stock_status.replace('_', ' ')}
                 </span>
               </div>
@@ -117,7 +118,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
             {/* Specifications Matrix */}
             {product.details && Object.keys(product.details).length > 0 && (
               <div className="space-y-2 border-t border-kith-border pt-4">
-                <h4 className="text-[10px] font-mono tracking-superwide uppercase text-kith-bone font-bold flex items-center gap-1.5">
+                <h4 className="text-xs font-mono tracking-superwide uppercase text-kith-bone font-bold flex items-center gap-1.5">
                   <Tag className="w-3 h-3 text-amber-500" />
                   EQUIPMENT TECHNICAL SPECIFICATIONS
                 </h4>
@@ -145,7 +146,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
               Ask for a quote on WhatsApp ({PRIMARY_PHONE})
             </a>
 
-            <div className="flex items-center justify-between text-[10px] font-mono text-kith-darkMuted">
+            <div className="flex items-center justify-between text-xs font-mono text-kith-darkMuted">
               <span className="flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3 text-emerald-500" /> AUTHENTIC GUARANTEE
               </span>

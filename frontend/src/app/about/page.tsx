@@ -93,12 +93,12 @@ export default async function AboutPage() {
       <div className="border-b border-sara-red/30 bg-kith-subBg/80 pt-16 pb-14 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-sara-red/10 rounded-full blur-3xl pointer-events-none -z-10" />
         <div className="max-w-[1700px] mx-auto px-4 sm:px-8 space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-sara-red/10 border border-sara-red/30 text-sara-red dark:text-red-400 rounded-sm text-[10px] font-mono font-bold tracking-widest uppercase">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-sara-red/10 border border-sara-red/30 text-sara-red dark:text-red-400 rounded-sm text-xs font-mono font-bold tracking-widest uppercase">
             <Terminal className="w-3.5 h-3.5" />
             {companyName} // Corporate Overview
           </div>
           <h1 className="text-3xl sm:text-6xl font-black font-mono tracking-widest text-kith-bone uppercase leading-tight">
-            ABOUT {companyName}
+            About {companyName}
           </h1>
           <p className="text-sm font-mono text-kith-muted max-w-3xl leading-relaxed border-l-2 border-sara-red/50 pl-4">
             {aboutOverview}
@@ -117,7 +117,7 @@ export default async function AboutPage() {
               OUR MISSION & ENGINE
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold font-mono text-kith-bone uppercase tracking-tight leading-snug">
-              POWERING ETHIOPIA WITH RELIABLE TIER-1 SOLAR ENERGY
+              Powering Ethiopia with reliable Tier&#8209;1 solar energy
             </h2>
             <p className="text-xs sm:text-sm font-mono text-kith-muted leading-relaxed border-l-2 border-sara-red/40 pl-4">
               {aboutMission}
@@ -149,11 +149,11 @@ export default async function AboutPage() {
                 key={idx}
                 className="tech-panel p-6 border border-sara-red/30 space-y-2 rounded-sm bg-kith-card hover:border-sara-red/60 transition-colors"
               >
-                <span className="text-[10px] font-mono text-sara-red dark:text-red-400 font-bold uppercase tracking-widest block">
+                <span className="text-xs font-mono text-sara-red dark:text-red-400 font-bold uppercase tracking-widest block">
                   {s.label}
                 </span>
                 <span className="text-3xl font-mono font-black text-kith-bone block">{s.value}</span>
-                <span className="text-[10px] font-mono text-kith-muted block">{s.sub}</span>
+                <span className="text-xs font-mono text-kith-muted block">{s.sub}</span>
               </div>
             ))}
           </div>
@@ -166,7 +166,7 @@ export default async function AboutPage() {
               ENGINEERING STANDARDS
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold font-mono text-kith-bone uppercase">
-              WHY {companyName}?
+              Why {companyName}?
             </h2>
             <div className="w-16 h-0.5 bg-sara-red mx-auto"></div>
           </div>
@@ -198,7 +198,7 @@ export default async function AboutPage() {
                 HEADQUARTERS & SHOWROOM
               </span>
               <h2 className="text-2xl sm:text-3xl font-black font-mono text-kith-bone uppercase">
-                VISIT OUR FACILITY
+                Visit our facility
               </h2>
             </div>
             <a
