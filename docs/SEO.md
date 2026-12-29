@@ -17,7 +17,7 @@
 2. Configure production Supabase credentials. With no credentials the app deliberately uses demo data; do not deploy that mode as a live catalogue.
 3. Choose the canonical hostname in hosting and set NEXT_PUBLIC_SITE_URL to the same HTTPS origin. The code defaults to https://sarasolars.com. The supplied Google screenshot displays www; inspect Google's selected canonical before deciding to change a current hostname. Configure a permanent redirect from the other hostname at the hosting/CDN layer, preserving paths and query strings. Avoid a redirect loop with existing hosting rules.
 4. Verify business claims (project counts, installed capacity, certifications, warranty coverage and partner claims) against records. Publish real project photographs and case studies with permission. Do not manufacture ratings, testimonials or project history.
-5. Verify the published address, phone and hours against the admin settings and business listing. Existing defaults disagree on 08:00 versus 08:30 opening time; confirm the real hours before adding structured opening hours.
+5. Verify the published address, phone and hours against the admin settings and business listing. The owner confirmed Mon - Sat, 8:30 AM - 6:00 PM on 2026-12-29.
 
 ## After deployment — account access required
 

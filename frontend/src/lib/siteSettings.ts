@@ -4,7 +4,7 @@
  * without pulling in the browser Supabase client.
  */
 
-import { OFFICIAL_EMAIL, PHYSICAL_ADDRESS, PRIMARY_PHONE, WHATSAPP_LINK } from '@/lib/constants';
+import { BUSINESS_HOURS, OFFICIAL_EMAIL, PHYSICAL_ADDRESS, PRIMARY_PHONE, WHATSAPP_LINK } from '@/lib/constants';
 
 export const DEFAULT_SITE_SETTINGS: Record<string, { key: string; name: string; url: string; category: string; alt_text?: string; recommended_dimensions?: string }> = {
   logo_light: {
@@ -163,7 +163,7 @@ export const DEFAULT_SITE_SETTINGS: Record<string, { key: string; name: string; 
   contact_business_hours: {
     key: 'contact_business_hours',
     name: 'Business Operating Hours',
-    url: 'Mon - Sat: 8:00 AM - 6:00 PM (Local Time)',
+    url: BUSINESS_HOURS,
     category: 'contact',
     alt_text: 'Weekly operating hours',
   },

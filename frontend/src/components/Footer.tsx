@@ -9,6 +9,7 @@ import {
   COMPANY_SHORT_NAME,
   PRIMARY_PHONE,
   telHref,
+  BUSINESS_HOURS,
   OFFICIAL_EMAIL,
   PHYSICAL_ADDRESS,
 } from '@/lib/constants';
@@ -73,7 +74,7 @@ export const Footer: React.FC = () => {
   const physicalAddress = getSettingValue('contact_address', PHYSICAL_ADDRESS);
   const primaryPhone = getSettingValue('contact_phone_primary', PRIMARY_PHONE);
   const officialEmail = getSettingValue('contact_email', OFFICIAL_EMAIL);
-  const businessHours = getSettingValue('contact_business_hours', 'Mon - Sat: 8:00 AM - 6:00 PM (Local Time)');
+  const businessHours = getSettingValue('contact_business_hours', BUSINESS_HOURS);
   const telegramUrl = getSettingValue('social_telegram', '');
   const instagramUrl = getSettingValue('social_instagram', '');
   const tiktokUrl = getSettingValue('social_tiktok', '');

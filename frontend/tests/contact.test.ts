@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  BUSINESS_HOURS,
   OFFICIAL_EMAIL,
   PHYSICAL_ADDRESS,
   PRIMARY_PHONE,
@@ -24,6 +25,7 @@ describe('contact details', () => {
     expect(DEFAULT_SITE_SETTINGS.contact_whatsapp.url).toBe(WHATSAPP_LINK);
     expect(DEFAULT_SITE_SETTINGS.contact_email.url).toBe(OFFICIAL_EMAIL);
     expect(DEFAULT_SITE_SETTINGS.contact_address.url).toBe(PHYSICAL_ADDRESS);
+    expect(DEFAULT_SITE_SETTINGS.contact_business_hours.url).toBe(BUSINESS_HOURS);
   });
 
   it('does not link to unconfirmed social accounts by default', () => {

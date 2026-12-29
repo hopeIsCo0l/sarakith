@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Changed
 - **Tap-to-call phone numbers** — the number in the navbar, footer, About page, Services page and calculator notes now starts a phone call; buttons labelled WhatsApp still open WhatsApp.
 - Default contact settings now read from `frontend/src/lib/constants.ts`, so the footer and About page can no longer drift from the rest of the site.
+- **Opening hours** are now Mon - Sat, 8:30 AM - 6:00 PM everywhere.
 
 ### Database
 - `supabase/migrations/20261229000000_contact_details.sql` replaces stored placeholder contact details and clears the placeholder social links.

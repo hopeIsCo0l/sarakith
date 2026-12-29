@@ -17,6 +17,11 @@ SET url = 'Addis Ababa, Bole Road, Dhabi Building, 4th Floor, Office 422', updat
 WHERE key = 'contact_address'
   AND url = 'Sara Building, Lideta Sub-City, Addis Ababa, Ethiopia';
 
+UPDATE public.site_settings
+SET url = 'Mon - Sat: 8:30 AM - 6:00 PM', updated_at = now()
+WHERE key = 'contact_business_hours'
+  AND url = 'Mon - Sat: 8:00 AM - 6:00 PM (Local Time)';
+
 -- The seeded social profiles are unverified placeholder accounts. An empty
 -- value hides the link; real URLs can be published from the admin panel.
 UPDATE public.site_settings

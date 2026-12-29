@@ -570,7 +570,7 @@ VALUES
 (
     'contact_business_hours',
     'Business Operating Hours',
-    'Mon - Sat: 8:00 AM - 6:00 PM (Local Time)',
+    'Mon - Sat: 8:30 AM - 6:00 PM',
     'contact',
     'Weekly operating hours',
     'Working days & hours'
