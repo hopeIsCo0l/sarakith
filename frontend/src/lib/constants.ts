@@ -1,3 +1,6 @@
+export const SITE_NAME = 'Sara Solar';
+export const HOME_SEO_TITLE = 'Sara Solar | Solar Panels, Inverters & Batteries in Ethiopia';
+export const HOME_SEO_DESCRIPTION = 'Sara Solar by Sara Power Solution PLC supplies solar panels, hybrid inverters, lithium batteries and solar installation services in Addis Ababa, Ethiopia.';
 export const COMPANY_NAME = 'Sara Power Solution plc';
 export const COMPANY_SHORT_NAME = 'Sara Power Solution';
 export const BRAND_TAGLINE = 'Empowering Energy Excellence — Premium Solar Power Systems & Solutions';
@@ -9,6 +12,11 @@ export const OFFICIAL_EMAIL = PRIMARY_EMAIL;
 export const PRIMARY_PHONE = '+251 91 080 9090';
 export const WHATSAPP_NUMBER = '251910809090';
 export const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+/** Builds a tap-to-call link from a phone number written for display. */
+export function telHref(phone: string): string {
+  return `tel:${phone.replace(/[^\d+]/g, '')}`;
+}
 
 /**
  * Canonical public origin. NEXT_PUBLIC_SITE_URL overrides this at build time

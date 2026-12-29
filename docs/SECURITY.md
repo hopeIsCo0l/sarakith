@@ -55,7 +55,8 @@ In the Supabase Dashboard:
 Back up the database first (Dashboard > Database > Backups).
 
 **Option A — SQL Editor:** open `supabase/migrations/20261019000000_security_hardening.sql`,
-paste it into the SQL Editor, and run it.
+paste it into the SQL Editor, and run it. Then do the same with
+`supabase/migrations/20261229000000_contact_details.sql`.
 
 **Option B — Supabase CLI:**
 

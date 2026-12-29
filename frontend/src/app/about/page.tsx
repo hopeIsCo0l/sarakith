@@ -16,14 +16,14 @@ import {
 } from 'lucide-react';
 import { getServerSiteSettings, readSetting } from '@/lib/server/data';
 import { buildPageMetadata, JsonLd, breadcrumbJsonLd } from '@/lib/server/seo';
-import { PRIMARY_PHONE, PHYSICAL_ADDRESS, OFFICIAL_EMAIL, WHATSAPP_LINK } from '@/lib/constants';
+import { telHref, PRIMARY_PHONE, PHYSICAL_ADDRESS, OFFICIAL_EMAIL, WHATSAPP_LINK } from '@/lib/constants';
 
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'About Our Company',
+  title: 'About Sara Solar in Addis Ababa',
   description:
-    'Sara Power Solution plc is an Ethiopian renewable-energy company supplying Tier-1 solar hardware and turnkey solar engineering from Addis Ababa.',
+    'Meet Sara Power Solution PLC, the company behind Sara Solar. Find our Addis Ababa office, contact details, solar equipment and installation services.',
   path: '/about',
   keywords: ['solar company Ethiopia', 'solar distributor Addis Ababa', 'solar engineering contractor'],
 });
@@ -100,7 +100,7 @@ export default async function AboutPage() {
           <h1 className="text-3xl sm:text-6xl font-black font-mono tracking-widest text-kith-bone uppercase leading-tight">
             ABOUT {companyName}
           </h1>
-          <p className="text-sm font-mono text-kith-muted max-w-3xl leading-relaxed border-l-2 border-sara-red/50 pl-4 uppercase">
+          <p className="text-sm font-mono text-kith-muted max-w-3xl leading-relaxed border-l-2 border-sara-red/50 pl-4">
             {aboutOverview}
           </p>
         </div>
@@ -119,7 +119,7 @@ export default async function AboutPage() {
             <h2 className="text-2xl sm:text-4xl font-extrabold font-mono text-kith-bone uppercase tracking-tight leading-snug">
               POWERING ETHIOPIA WITH RELIABLE TIER-1 SOLAR ENERGY
             </h2>
-            <p className="text-xs sm:text-sm font-mono text-kith-muted leading-relaxed border-l-2 border-sara-red/40 pl-4 uppercase">
+            <p className="text-xs sm:text-sm font-mono text-kith-muted leading-relaxed border-l-2 border-sara-red/40 pl-4">
               {aboutMission}
             </p>
             <div className="pt-4 flex flex-wrap gap-4">
@@ -223,14 +223,18 @@ export default async function AboutPage() {
               <div className="flex items-center gap-2 text-sara-red dark:text-red-400 font-bold uppercase">
                 <Phone className="w-4 h-4" /> Direct Phone Line
               </div>
-              <p className="text-kith-bone">{primaryPhone}</p>
+              <p className="text-kith-bone">
+                <a href={telHref(primaryPhone)} className="hover:text-sara-red dark:hover:text-red-400 transition-colors">{primaryPhone}</a>
+              </p>
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-sara-red dark:text-red-400 font-bold uppercase">
                 <Mail className="w-4 h-4" /> Official Inquiries
               </div>
-              <p className="text-kith-bone">{officialEmail}</p>
+              <p className="text-kith-bone">
+                <a href={`mailto:${officialEmail}`} className="hover:text-sara-red dark:hover:text-red-400 transition-colors">{officialEmail}</a>
+              </p>
               <p className="text-kith-muted">{businessHours}</p>
             </div>
           </div>

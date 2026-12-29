@@ -4,6 +4,8 @@
  * without pulling in the browser Supabase client.
  */
 
+import { OFFICIAL_EMAIL, PHYSICAL_ADDRESS, PRIMARY_PHONE, WHATSAPP_LINK } from '@/lib/constants';
+
 export const DEFAULT_SITE_SETTINGS: Record<string, { key: string; name: string; url: string; category: string; alt_text?: string; recommended_dimensions?: string }> = {
   logo_light: {
     key: 'logo_light',
@@ -140,21 +142,21 @@ export const DEFAULT_SITE_SETTINGS: Record<string, { key: string; name: string; 
   contact_address: {
     key: 'contact_address',
     name: 'Physical Showroom & Office Address',
-    url: 'Addis Ababa, Bole Road, Dhabi Building, 4th Floor, Office 422',
+    url: PHYSICAL_ADDRESS,
     category: 'contact',
     alt_text: 'Headquarters physical address',
   },
   contact_phone_primary: {
     key: 'contact_phone_primary',
     name: 'Primary Contact Phone',
-    url: '+251 91 080 9090',
+    url: PRIMARY_PHONE,
     category: 'contact',
     alt_text: 'Main hotline phone number',
   },
   contact_email: {
     key: 'contact_email',
     name: 'Official Email Address',
-    url: 'info@sarasolars.com',
+    url: OFFICIAL_EMAIL,
     category: 'contact',
     alt_text: 'Official contact email',
   },
@@ -168,7 +170,7 @@ export const DEFAULT_SITE_SETTINGS: Record<string, { key: string; name: string; 
   contact_whatsapp: {
     key: 'contact_whatsapp',
     name: 'WhatsApp Direct Contact Link',
-    url: 'https://wa.me/251910809090',
+    url: WHATSAPP_LINK,
     category: 'contact',
     alt_text: 'Direct WhatsApp chat URL',
   },

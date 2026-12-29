@@ -39,9 +39,9 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['Mostin', 'var(--font-mostin)', 'Montserrat', 'sans-serif'],
-        mono: ['Mostin', 'var(--font-mostin)', 'Space Mono', 'monospace'],
-        display: ['Mostin', 'var(--font-mostin)', 'Montserrat', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
+        mono: ['Inter', 'sans-serif'],
+        display: ['Outfit', 'sans-serif'],
       },
       letterSpacing: {
         kith: '0.15em',

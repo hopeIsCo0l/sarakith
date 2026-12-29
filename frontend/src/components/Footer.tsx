@@ -8,10 +8,9 @@ import {
   COMPANY_NAME,
   COMPANY_SHORT_NAME,
   PRIMARY_PHONE,
+  telHref,
   OFFICIAL_EMAIL,
   PHYSICAL_ADDRESS,
-  BUSINESS_HOURS,
-  WHATSAPP_LINK,
 } from '@/lib/constants';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { useTheme } from '@/context/ThemeContext';
@@ -33,7 +32,7 @@ export const Footer: React.FC = () => {
         console.error('Failed to fetch services for footer', e);
       }
     }
-    
+
     fetchServices();
 
     // 1. Instant re-fetch on window focus
@@ -75,7 +74,6 @@ export const Footer: React.FC = () => {
   const primaryPhone = getSettingValue('contact_phone_primary', PRIMARY_PHONE);
   const officialEmail = getSettingValue('contact_email', OFFICIAL_EMAIL);
   const businessHours = getSettingValue('contact_business_hours', 'Mon - Sat: 8:00 AM - 6:00 PM (Local Time)');
-  const whatsappUrl = getSettingValue('contact_whatsapp', WHATSAPP_LINK);
   const telegramUrl = getSettingValue('social_telegram', '');
   const instagramUrl = getSettingValue('social_instagram', '');
   const tiktokUrl = getSettingValue('social_tiktok', '');
@@ -215,7 +213,9 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-sara-red dark:text-red-400 shrink-0" />
-                <span>{primaryPhone}</span>
+                <a href={telHref(primaryPhone)} className="hover:text-sara-red dark:hover:text-red-400 transition-colors">
+                  {primaryPhone}
+                </a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-sara-red dark:text-red-400 shrink-0" />
@@ -231,12 +231,16 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-16 pt-8 border-t border-sara-red/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-kith-darkMuted">
+        <div className="mt-16 pt-8 border-t border-sara-red/20 flex flex-col lg:flex-row flex-wrap items-center justify-between gap-4 text-[11px] font-mono text-kith-darkMuted">
           <div>
             © {new Date().getFullYear()} {companyName}. All engineering telemetry rights reserved.
           </div>
+          <nav aria-label="Legal" className="flex flex-wrap justify-center items-center gap-x-5 gap-y-2 text-kith-muted">
+            <Link href="/terms" className="py-2 underline underline-offset-4 hover:text-sara-red dark:hover:text-red-300">Terms of Use</Link>
+            <Link href="/privacy-policy" className="py-2 underline underline-offset-4 hover:text-sara-red dark:hover:text-red-300">Privacy Policy</Link>
+          </nav>
           <div className="flex items-center gap-1">
-            Developed by <a href="https://www.linkedin.com/in/abdellah-fita" target="_blank" rel="noopener noreferrer" className="text-sara-red dark:text-red-400 font-bold hover:underline">HopeLabs</a>
+            Developed by <a href="https://www.abdellah.sarasolars.com" target="_blank" rel="noopener noreferrer" className="text-sara-red dark:text-red-400 font-bold hover:underline">HopeLabs</a>
           </div>
         </div>
       </div>

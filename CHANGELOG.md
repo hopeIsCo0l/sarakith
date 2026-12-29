@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [Unreleased]
+
+### Changed
+- **Tap-to-call phone numbers** — the number in the navbar, footer, About page, Services page and calculator notes now starts a phone call; buttons labelled WhatsApp still open WhatsApp.
+- Default contact settings now read from `frontend/src/lib/constants.ts`, so the footer and About page can no longer drift from the rest of the site.
+
+### Database
+- `supabase/migrations/20261229000000_contact_details.sql` replaces stored placeholder contact details and clears the placeholder social links.
+
+---
+
 ## [1.7.0] - 2026-10-21
 
 ### Added

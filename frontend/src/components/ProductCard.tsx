@@ -14,6 +14,9 @@ interface ProductCardProps {
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const displayName = product.name
+    .replace(/solar invertor/gi, 'solar inverter')
+    .replace(/solar charge controler/gi, 'solar charge controller');
 
   const primaryImage = product.images.find((img) => img.is_primary)?.url || product.images[0]?.url || 'https://images.unsplash.com/photo-1509391366360-2e959784a276';
   const secondaryImage = product.images.find((img) => !img.is_primary)?.url || primaryImage;
@@ -51,7 +54,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
 
         <Image
           src={isHovered ? secondaryImage : primaryImage}
-          alt={product.name}
+          alt={displayName}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="object-contain p-8 filter transition-all duration-700 group-hover:scale-105 group-hover:brightness-110"
@@ -109,7 +112,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
           {/* Title */}
           <Link href={`/catalog/${product.slug}`}>
             <h3 className="text-sm font-black font-mono tracking-widest text-kith-bone line-clamp-2 group-hover:text-sara-red dark:group-hover:text-red-400 transition-colors uppercase">
-              {product.name}
+              {displayName}
             </h3>
           </Link>
         </div>
